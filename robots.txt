@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://storied-sorbet-3f66d4.netlify.app/sitemap.xml

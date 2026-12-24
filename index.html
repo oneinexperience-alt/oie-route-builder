@@ -1,5 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan your night | One In Experience</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Book restaurants, bars and clubs in Lima | One In Experience</title>
+<meta name="description" content="Plan your day or night in Lima with a private concierge: partner restaurants, bars, rooftops and clubs. Send your request and we confirm on WhatsApp.">
+<link rel="alternate" hreflang="en" href="https://storied-sorbet-3f66d4.netlify.app/?lang=en">
+<link rel="alternate" hreflang="es" href="https://storied-sorbet-3f66d4.netlify.app/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://storied-sorbet-3f66d4.netlify.app/?lang=fr">
+<link rel="alternate" hreflang="de" href="https://storied-sorbet-3f66d4.netlify.app/?lang=de">
+<link rel="alternate" hreflang="ru" href="https://storied-sorbet-3f66d4.netlify.app/?lang=ru">
+<link rel="alternate" hreflang="zh" href="https://storied-sorbet-3f66d4.netlify.app/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://storied-sorbet-3f66d4.netlify.app/">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -33,7 +41,11 @@ html,body{margin:0;background:#121212}
 <form name="oie-booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input name="bot-field"><input name="name"><input name="email"><input name="whatsapp"><input name="country">
 <input name="hotel"><input name="ref"><textarea name="notes"></textarea><input name="date"><input name="start">
-<input name="guests"><input name="instagram"><input name="lang"><textarea name="route"></textarea><input name="total"><textarea name="payload"></textarea>
+<input name="guests"><input name="instagram"><input name="lang"><input name="marketing"><textarea name="route"></textarea><input name="total"><textarea name="payload"></textarea>
+</form>
+<!-- Contact page of oneinexperience.com (Hostinger form): copy sent by the site's custom code -->
+<form name="oie-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<input name="bot-field"><input name="name"><input name="last_name"><input name="email"><textarea name="message"></textarea><input name="interests"><input name="lang"><input name="page">
 </form>
 <div class="oie-site">
 <header class="oie-hdr"><div class="in">
@@ -303,6 +315,7 @@ window.OIE_CONFIG = {
    box  true = VIP table only (clubs)    req  true = on request only
    on   false hides the venue
    ======================================================================= */
+var SUMMER_C = {"en": "Summer club", "es": "Club de verano", "fr": "Club d'été", "de": "Sommerclub", "ru": "Летний клуб", "zh": "夏季夜店"};
 var OIE_VENUES = [
 /* ---------------- ONE IN DINING ---------------- */
 {id:"maido",n:"Maido",l:"d",s:"rest",c:"Nikkei",di:"Miraflores",lv:4,a:"Calle San Martín 399, Miraflores",ht:"Mon–Sat 1:00 pm – 10:00 pm · Closed Sunday",h:[["1-6","13:00","22:00"]],d:"Nikkei cuisine that weaves Japanese technique with Peruvian ingredients into a true signature experience. Its tasting menu and impeccable service make it a natural choice for special occasions.",p:[],img:"/img/oie-maido.jpg"},
@@ -361,7 +374,17 @@ var OIE_VENUES = [
 {id:"kova",n:"Kova",l:"n",s:"club",c:"Club",di:"Miraflores",lv:4,a:"Pasaje San Ramón 290, Miraflores",ht:"Fri–Sat 11:00 pm – 5:00 am",h:[["5-6","23:00","29:00"]],d:"A contemporary nightlife space devoted to music and late nights.",mu:["house","comercial","urbano"],md:{en:"Commercial house / Hits: dance-floor electronic, pop and reggaeton.",es:"House Comercial / Hits: Electrónica pistera, pop y reggaetón."},p:[],img:"/img/oie-kova.jpg",box:true},
 {id:"jarango",n:"Jarango",l:"n",s:"club",c:"Club",di:"Miraflores",lv:4,a:"Pasaje San Ramón 290, Miraflores",ht:"Saturday 5:00 pm – 3:00 am",h:[["6","17:00","27:00"]],d:"A sociable club for a night of music and drinks, perfect for groups carrying on after dinner.",mu:["latino","urbano","comercial"],md:{en:"Pure party: reggaeton, salsa and Latin hits.",es:"Pachanga pura: Reggaetón, salsa y éxitos latinos."},p:[],img:"/img/oie-jarango.jpg",box:true},
 {id:"damian",n:"Damian",l:"n",s:"club",c:"Club",di:"Barranco",lv:4,a:"Av. Paseo de la República 240, Barranco",ht:"Fri–Sat 8:00 pm – 3:00 am",h:[["5-6","20:00","27:00"]],d:"A night club all about music and a party atmosphere. Great for groups and celebrations.",mu:["comercial","urbano","latino"],md:{en:"Commercial / Urban: Latin music and a full club party.",es:"Comercial / Urbano: Música latina y fiesta de discoteca."},p:[],img:"/img/oie-damian.jpg",box:true},
-{id:"lima-bar",n:"Lima Bar",l:"n",s:"club",c:"Club",di:"Miraflores",lv:4,a:"Malecón de la Reserva 610, Miraflores",ht:"Fri–Sat 11:00 pm – 5:00 am",h:[["5-6","23:00","29:00"]],d:"Cocktails, music and late-night encounters on the Miraflores clifftop.",mu:["urbano","latino","comercial"],md:{en:"Reggaeton / Urban: highly commercial Latin hits.",es:"Reggaetón / Urbano: Éxitos latinos muy comerciales."},p:[],img:"/img/oie-lima-bar.jpg",box:true}
+{id:"lima-bar",n:"Lima Bar",l:"n",s:"club",c:"Club",di:"Miraflores",lv:4,a:"Malecón de la Reserva 610, Miraflores",ht:"Fri–Sat 11:00 pm – 5:00 am",h:[["5-6","23:00","29:00"]],d:"Cocktails, music and late-night encounters on the Miraflores clifftop.",mu:["urbano","latino","comercial"],md:{en:"Reggaeton / Urban: highly commercial Latin hits.",es:"Reggaetón / Urbano: Éxitos latinos muy comerciales."},p:[],img:"/img/oie-lima-bar.jpg",box:true},
+/* ---- SUMMER CLUBS (source: NIGHTLIFE_SUR.xlsx) · booked through the concierge. No photo yet: add img:"/img/xxx.jpg".
+   No price = "contact the concierge". Season over: add on:false to hide a venue. ---- */
+{id:"in-punta-hermosa",n:"IN",l:"n",s:"club",summer:true,req:true,c:SUMMER_C,di:"Punta Hermosa",lv:2,a:"Antigua Panamericana Sur Km 43–43.5, Punta Hermosa",ht:{"en": "Fri–Sat · Entry 12:30 – 1:30 am · Until 6:00 am", "es": "Vie–sáb · Ingreso 0:30 – 1:30 · Hasta las 6:00", "fr": "Ven–sam · Entrée 0h30 – 1h30 · Jusqu'à 6h00", "de": "Fr–Sa · Einlass 0:30 – 1:30 Uhr · Bis 6:00 Uhr", "ru": "Пт–сб · Вход 0:30 – 1:30 · До 6:00", "zh": "周五至周六 · 入场 0:30 – 1:30 · 至 6:00"},h:[],d:{"en": "Summer nightclub in Punta Hermosa, on the old Panamericana Sur south of Lima. Usual crowd: 23–30. Guest list through your concierge.", "es": "Discoteca de verano en Punta Hermosa, en la Antigua Panamericana Sur, al sur de Lima. Público habitual: 23–30 años. Lista a través de tu concierge.", "fr": "Club d'été à Punta Hermosa, sur l'ancienne Panamericana Sur, au sud de Lima. Public habituel : 23–30 ans. Guest list via votre concierge.", "de": "Sommerclub in Punta Hermosa, an der alten Panamericana Sur südlich von Lima. Publikum: 23–30 Jahre. Gästeliste über Ihren Concierge.", "ru": "Летний клуб в Punta Hermosa, на старой Панамерикана-Сур, к югу от Лимы. Обычный возраст гостей: 23–30. Guest list — через консьержа.", "zh": "夏季夜店，位于利马以南旧泛美南路上的 Punta Hermosa。主要客群：23–30 岁。可通过礼宾登记嘉宾名单。"},mu:["urbano", "comercial", "variado"],md:{"en": "Reggaeton, urban, commercial hits and mixed music.", "es": "Reggaetón, urbano, hits comerciales y música variada.", "fr": "Reggaeton, urbain, hits commerciaux et musique variée.", "de": "Reggaeton, Urban, Charthits und gemischte Musik.", "ru": "Реггетон, урбан, хиты и разная музыка.", "zh": "雷鬼顿、都市音乐、流行金曲及多元曲风。"},priceText:{"en": "Table (6–8 guests): S/ 700 · Box (10 guests): S/ 1,000. Both include 90% consumption.", "es": "Mesa (6–8 personas): S/ 700 · Box (10 personas): S/ 1,000. Ambos incluyen 90% de consumo.", "fr": "Table (6–8 pers.) : S/ 700 · Box (10 pers.) : S/ 1 000. Les deux incluent 90 % de consommation.", "de": "Tisch (6–8 Gäste): S/ 700 · Box (10 Gäste): S/ 1.000. Beide inklusive 90 % Verzehr.", "ru": "Стол (6–8 гостей): S/ 700 · Бокс (10 гостей): S/ 1 000. В обоих случаях 90 % — на заказ.", "zh": "卡座（6–8 人）：S/ 700 · 包厢（10 人）：S/ 1,000。均含 90% 消费额。"},p:[]},
+{id:"amarea",n:"Amarea",l:"n",s:"club",summer:true,req:true,c:SUMMER_C,di:"Punta Hermosa",lv:0,a:"Antigua Panamericana Sur Km 43, Punta Hermosa",ht:{"en": "Mainly Saturdays · 11:00 pm – approx. 9:00 am", "es": "Principalmente sábados · 23:00 – aprox. 9:00", "fr": "Surtout le samedi · 23h00 – env. 9h00", "de": "Vor allem samstags · 23:00 – ca. 9:00 Uhr", "ru": "В основном по субботам · 23:00 – ок. 9:00", "zh": "主要为周六 · 23:00 – 约 9:00"},h:[],d:{"en": "Summer nightclub in Punta Hermosa, on the old Panamericana Sur south of Lima. Usual crowd: 23–35. Guest list through your concierge.", "es": "Discoteca de verano en Punta Hermosa, en la Antigua Panamericana Sur, al sur de Lima. Público habitual: 23–35 años. Lista a través de tu concierge.", "fr": "Club d'été à Punta Hermosa, sur l'ancienne Panamericana Sur, au sud de Lima. Public habituel : 23–35 ans. Guest list via votre concierge.", "de": "Sommerclub in Punta Hermosa, an der alten Panamericana Sur südlich von Lima. Publikum: 23–35 Jahre. Gästeliste über Ihren Concierge.", "ru": "Летний клуб в Punta Hermosa, на старой Панамерикана-Сур, к югу от Лимы. Обычный возраст гостей: 23–35. Guest list — через консьержа.", "zh": "夏季夜店，位于利马以南旧泛美南路上的 Punta Hermosa。主要客群：23–35 岁。可通过礼宾登记嘉宾名单。"},mu:["urbano", "house", "comercial"],md:{"en": "Reggaeton, commercial electronic, house and crossover, depending on the event.", "es": "Reggaetón, electrónica comercial, house y crossover, según evento.", "fr": "Reggaeton, électro commerciale, house et crossover, selon l'événement.", "de": "Reggaeton, kommerzielle Elektronik, House und Crossover, je nach Event.", "ru": "Реггетон, коммерческая электроника, хаус и кроссовер — в зависимости от события.", "zh": "雷鬼顿、商业电子、House 及跨界音乐，视活动而定。"},p:[]},
+{id:"hacienda",n:"Hacienda",l:"n",s:"club",summer:true,req:true,c:SUMMER_C,di:"Punta Negra",lv:0,a:"Antigua Panamericana Sur Km 49, Punta Negra",ht:{"en": "Friday and Saturday nights · Confirm the time with your concierge", "es": "Noches de viernes y sábado · Confirma el horario con tu concierge", "fr": "Vendredi et samedi soir · Horaire à confirmer avec votre concierge", "de": "Freitag- und Samstagnacht · Uhrzeit bitte beim Concierge bestätigen", "ru": "Ночи пятницы и субботы · Время уточняйте у консьержа", "zh": "周五及周六夜间 · 具体时间请向礼宾确认"},h:[],d:{"en": "Summer nightclub in Punta Negra, on the old Panamericana Sur south of Lima. Usual crowd: 25–40. Guest list through your concierge.", "es": "Discoteca de verano en Punta Negra, en la Antigua Panamericana Sur, al sur de Lima. Público habitual: 25–40 años. Lista a través de tu concierge.", "fr": "Club d'été à Punta Negra, sur l'ancienne Panamericana Sur, au sud de Lima. Public habituel : 25–40 ans. Guest list via votre concierge.", "de": "Sommerclub in Punta Negra, an der alten Panamericana Sur südlich von Lima. Publikum: 25–40 Jahre. Gästeliste über Ihren Concierge.", "ru": "Летний клуб в Punta Negra, на старой Панамерикана-Сур, к югу от Лимы. Обычный возраст гостей: 25–40. Guest list — через консьержа.", "zh": "夏季夜店，位于利马以南旧泛美南路上的 Punta Negra。主要客群：25–40 岁。可通过礼宾登记嘉宾名单。"},mu:["urbano", "comercial"],md:{"en": "Reggaeton, commercial hits and crossover. May vary by event.", "es": "Reggaetón, música comercial, hits y crossover. Puede variar según evento.", "fr": "Reggaeton, hits commerciaux et crossover. Peut varier selon l'événement.", "de": "Reggaeton, Charthits und Crossover. Je nach Event unterschiedlich.", "ru": "Реггетон, коммерческие хиты и кроссовер. Может меняться в зависимости от события.", "zh": "雷鬼顿、流行金曲及跨界音乐，或因活动而异。"},p:[]},
+{id:"nocheo-punta-hermosa",n:"Nocheo",l:"n",s:"club",summer:true,req:true,c:SUMMER_C,di:"Punta Hermosa",lv:0,a:"Antigua Panamericana Sur (M5FF+RJQ), Punta Hermosa",ht:{"en": "Friday · approx. 9:00 pm – 4:00 am", "es": "Viernes · aprox. 21:00 – 4:00", "fr": "Vendredi · env. 21h00 – 4h00", "de": "Freitag · ca. 21:00 – 4:00 Uhr", "ru": "Пятница · ок. 21:00 – 4:00", "zh": "周五 · 约 21:00 – 4:00"},h:[],d:{"en": "Summer nightclub in Punta Hermosa, on the old Panamericana Sur south of Lima. Usual crowd: men 25+, women 23+. Guest list through your concierge.", "es": "Discoteca de verano en Punta Hermosa, en la Antigua Panamericana Sur, al sur de Lima. Público habitual: hombres 25+, mujeres 23+. Lista a través de tu concierge.", "fr": "Club d'été à Punta Hermosa, sur l'ancienne Panamericana Sur, au sud de Lima. Public habituel : hommes 25+, femmes 23+. Guest list via votre concierge.", "de": "Sommerclub in Punta Hermosa, an der alten Panamericana Sur südlich von Lima. Publikum: Männer 25+, Frauen 23+. Gästeliste über Ihren Concierge.", "ru": "Летний клуб в Punta Hermosa, на старой Панамерикана-Сур, к югу от Лимы. Обычный возраст гостей: мужчины 25+, женщины 23+. Guest list — через консьержа.", "zh": "夏季夜店，位于利马以南旧泛美南路上的 Punta Hermosa。主要客群：男士 25+，女士 23+。可通过礼宾登记嘉宾名单。"},mu:["urbano", "comercial", "variado"],md:{"en": "Reggaeton, urban, commercial hits and mixed music. May vary by event.", "es": "Reggaetón, urbano, hits comerciales y música variada. Puede variar según evento.", "fr": "Reggaeton, urbain, hits commerciaux et musique variée. Peut varier selon l'événement.", "de": "Reggaeton, Urban, Charthits und gemischte Musik. Je nach Event unterschiedlich.", "ru": "Реггетон, урбан, хиты и разная музыка. Может меняться в зависимости от события.", "zh": "雷鬼顿、都市音乐、流行金曲及多元曲风，或因活动而异。"},mapq:"M5FF+RJQ, Punta Hermosa",p:[]},
+{id:"floripa",n:"Floripa",l:"n",s:"club",summer:true,req:true,c:SUMMER_C,di:"Punta Hermosa",lv:0,a:"Antigua Panamericana Sur (M5FF+JP6), Punta Hermosa",ht:{"en": "Mainly weekends and seasonal events · Hours vary", "es": "Principalmente fines de semana y eventos de temporada · Horario variable", "fr": "Surtout le week-end et lors d'événements de saison · Horaires variables", "de": "Vor allem an Wochenenden und bei Saison-Events · Zeiten variieren", "ru": "В основном выходные и сезонные события · Часы меняются", "zh": "主要为周末及季节活动 · 时间不定"},h:[],d:{"en": "Summer nightclub in Punta Hermosa, on the old Panamericana Sur south of Lima. Usual crowd: 25–45. Guest list through your concierge.", "es": "Discoteca de verano en Punta Hermosa, en la Antigua Panamericana Sur, al sur de Lima. Público habitual: 25–45 años. Lista a través de tu concierge.", "fr": "Club d'été à Punta Hermosa, sur l'ancienne Panamericana Sur, au sud de Lima. Public habituel : 25–45 ans. Guest list via votre concierge.", "de": "Sommerclub in Punta Hermosa, an der alten Panamericana Sur südlich von Lima. Publikum: 25–45 Jahre. Gästeliste über Ihren Concierge.", "ru": "Летний клуб в Punta Hermosa, на старой Панамерикана-Сур, к югу от Лимы. Обычный возраст гостей: 25–45. Guest list — через консьержа.", "zh": "夏季夜店，位于利马以南旧泛美南路上的 Punta Hermosa。主要客群：25–45 岁。可通过礼宾登记嘉宾名单。"},mu:["rock", "latino", "urbano", "comercial"],md:{"en": "80s and 90s rock, Latin, reggaeton and commercial classics.", "es": "Rock de los 80 y 90, latin, reggaetón y clásicos comerciales.", "fr": "Rock des années 80 et 90, latin, reggaeton et classiques commerciaux.", "de": "Rock der 80er und 90er, Latin, Reggaeton und Klassiker.", "ru": "Рок 80-х и 90-х, латино, реггетон и популярная классика.", "zh": "80、90 年代摇滚、拉丁、雷鬼顿及流行经典。"},mapq:"M5FF+JP6, Punta Hermosa",p:[]},
+{id:"brisza",n:"Brisza",l:"n",s:"club",summer:true,req:true,c:SUMMER_C,di:"Asia",lv:0,a:"Boulevard de Asia, Asia",ht:{"en": "Friday 11:00 pm – 6:00 am", "es": "Viernes 23:00 – 6:00", "fr": "Vendredi 23h00 – 6h00", "de": "Freitag 23:00 – 6:00 Uhr", "ru": "Пятница 23:00 – 6:00", "zh": "周五 23:00 – 6:00"},h:[],d:{"en": "Summer nightclub inside the Boulevard de Asia, on the coast south of Lima. Usual crowd: 25–40. Guest list through your concierge.", "es": "Discoteca de verano dentro del Boulevard de Asia, en la costa al sur de Lima. Público habitual: 25–40 años. Lista a través de tu concierge.", "fr": "Club d'été au sein du Boulevard de Asia, sur la côte au sud de Lima. Public habituel : 25–40 ans. Guest list via votre concierge.", "de": "Sommerclub im Boulevard de Asia, an der Küste südlich von Lima. Publikum: 25–40 Jahre. Gästeliste über Ihren Concierge.", "ru": "Летний клуб в Boulevard de Asia, на побережье к югу от Лимы. Обычный возраст гостей: 25–40. Guest list — через консьержа.", "zh": "夏季夜店，位于利马以南海岸的 Boulevard de Asia 内。主要客群：25–40 岁。可通过礼宾登记嘉宾名单。"},mu:["comercial", "house", "latino"],md:{"en": "Commercial, pachanga and electronic, depending on the event.", "es": "Música comercial, pachanga y electrónica, según evento.", "fr": "Musique commerciale, pachanga et électro, selon l'événement.", "de": "Kommerzielle Musik, Pachanga und Elektronik, je nach Event.", "ru": "Коммерческая музыка, пачанга и электроника — в зависимости от события.", "zh": "商业流行、Pachanga 及电子音乐，视活动而定。"},p:[]},
+{id:"cafe-del-mar",n:"Café del Mar",l:"n",s:"club",summer:true,req:true,c:SUMMER_C,di:"Asia",lv:0,a:"Boulevard de Asia, Asia",ht:{"en": "Friday 11:00 pm – 6:00 am", "es": "Viernes 23:00 – 6:00", "fr": "Vendredi 23h00 – 6h00", "de": "Freitag 23:00 – 6:00 Uhr", "ru": "Пятница 23:00 – 6:00", "zh": "周五 23:00 – 6:00"},h:[],d:{"en": "Summer nightclub inside the Boulevard de Asia, on the coast south of Lima. Usual crowd: 23–30. Guest list through your concierge.", "es": "Discoteca de verano dentro del Boulevard de Asia, en la costa al sur de Lima. Público habitual: 23–30 años. Lista a través de tu concierge.", "fr": "Club d'été au sein du Boulevard de Asia, sur la côte au sud de Lima. Public habituel : 23–30 ans. Guest list via votre concierge.", "de": "Sommerclub im Boulevard de Asia, an der Küste südlich von Lima. Publikum: 23–30 Jahre. Gästeliste über Ihren Concierge.", "ru": "Летний клуб в Boulevard de Asia, на побережье к югу от Лимы. Обычный возраст гостей: 23–30. Guest list — через консьержа.", "zh": "夏季夜店，位于利马以南海岸的 Boulevard de Asia 内。主要客群：23–30 岁。可通过礼宾登记嘉宾名单。"},mu:["urbano", "latino", "house", "rock", "comercial"],md:{"en": "Reggaeton, Latin, pachanga, electronic, rock and commercial hits.", "es": "Reggaetón, latin, pachanga, electrónica, rock y hits comerciales.", "fr": "Reggaeton, latin, pachanga, électro, rock et hits commerciaux.", "de": "Reggaeton, Latin, Pachanga, Elektronik, Rock und Charthits.", "ru": "Реггетон, латино, пачанга, электроника, рок и хиты.", "zh": "雷鬼顿、拉丁、Pachanga、电子、摇滚及流行金曲。"},p:[]},
+{id:"amadeus",n:"Amadeus",l:"n",s:"club",summer:true,req:true,c:SUMMER_C,di:"Asia",lv:0,a:"Boulevard de Asia, Asia",ht:{"en": "Friday 11:00 pm – 6:00 am", "es": "Viernes 23:00 – 6:00", "fr": "Vendredi 23h00 – 6h00", "de": "Freitag 23:00 – 6:00 Uhr", "ru": "Пятница 23:00 – 6:00", "zh": "周五 23:00 – 6:00"},h:[],d:{"en": "Summer nightclub inside the Boulevard de Asia, on the coast south of Lima. Usual crowd: 30–45. Guest list through your concierge.", "es": "Discoteca de verano dentro del Boulevard de Asia, en la costa al sur de Lima. Público habitual: 30–45 años. Lista a través de tu concierge.", "fr": "Club d'été au sein du Boulevard de Asia, sur la côte au sud de Lima. Public habituel : 30–45 ans. Guest list via votre concierge.", "de": "Sommerclub im Boulevard de Asia, an der Küste südlich von Lima. Publikum: 30–45 Jahre. Gästeliste über Ihren Concierge.", "ru": "Летний клуб в Boulevard de Asia, на побережье к югу от Лимы. Обычный возраст гостей: 30–45. Guest list — через консьержа.", "zh": "夏季夜店，位于利马以南海岸的 Boulevard de Asia 内。主要客群：30–45 岁。可通过礼宾登记嘉宾名单。"},mu:["rock", "comercial", "latino", "urbano"],md:{"en": "80s and 90s rock, pop, salsa, reggaeton and live music.", "es": "Rock de los 80 y 90, pop, salsa, reggaetón y música en vivo.", "fr": "Rock des années 80 et 90, pop, salsa, reggaeton et musique live.", "de": "Rock der 80er und 90er, Pop, Salsa, Reggaeton und Livemusik.", "ru": "Рок 80-х и 90-х, поп, сальса, реггетон и живая музыка.", "zh": "80、90 年代摇滚、流行、萨尔萨、雷鬼顿及现场音乐。"},p:[]}
 ];
 
 /* ONE IN SIGNATURE experiences that can be added to a route.
@@ -812,6 +835,9 @@ for(var _l2 in OIE_I18N_ADD2){ if(OIE_I18N[_l2]) for(var _k2 in OIE_I18N_ADD2[_l
 var ROOT=document.getElementById("oie-rb"); if(!ROOT) return;
 var EMBED=false; try{EMBED=window.self!==window.top}catch(e){EMBED=true}
 if(EMBED) ROOT.classList.add("oie-embed");
+/* Summer clubs, marketing consent, SEO and site header/footer per language */
+var OIE_I18N_ADD2={"en": {"summer_h": "Summer Clubs", "summer_sub": "South of Lima: Punta Hermosa, Punta Negra and Asia", "cat_n_summer": "summer clubs", "ask_price": "Rates: contact the concierge", "summer_req": "Contact the concierge to book.", "f_mkt": "I would like to receive news and offers from One In Experience by email (optional).", "seo_title": "Book restaurants, bars and clubs in Lima | One In Experience", "seo_desc": "Plan your day or night in Lima with a private concierge: partner restaurants, bars, rooftops and clubs. Send your request and we confirm on WhatsApp.", "nav": ["Book", "Events", "Memberships", "About us", "Contact us", "Shopping bag", "Concierge available 24/7"]}, "es": {"summer_h": "Clubs de verano", "summer_sub": "Al sur de Lima: Punta Hermosa, Punta Negra y Asia", "cat_n_summer": "clubs de verano", "ask_price": "Precio: contacta con el concierge", "summer_req": "Contacta con el concierge para reservar.", "f_mkt": "Quiero recibir novedades y ofertas de One In Experience por email (opcional).", "seo_title": "Reserva restaurantes, bares y discotecas en Lima | One In Experience", "seo_desc": "Planifica tu día o tu noche en Lima con un concierge privado: restaurantes asociados, bares, rooftops y clubs. Envía tu solicitud y la confirmamos por WhatsApp.", "nav": ["Reservar", "Eventos", "Membresías", "Sobre nosotros", "Contacto", "Cesta", "Concierge disponible 24/7"]}, "fr": {"summer_h": "Clubs d'été", "summer_sub": "Au sud de Lima : Punta Hermosa, Punta Negra et Asia", "cat_n_summer": "clubs d'été", "ask_price": "Tarifs : contactez le concierge", "summer_req": "Contactez le concierge pour réserver.", "f_mkt": "Je souhaite recevoir les actualités et offres de One In Experience par e-mail (facultatif).", "seo_title": "Réservez restaurants, bars et clubs à Lima | One In Experience", "seo_desc": "Planifiez votre journée ou votre soirée à Lima avec un concierge privé : restaurants partenaires, bars, rooftops et clubs. Confirmation par WhatsApp.", "nav": ["Réserver", "Événements", "Adhésions", "À propos", "Contact", "Panier", "Concierge disponible 24h/24, 7j/7"]}, "de": {"summer_h": "Sommerclubs", "summer_sub": "Südlich von Lima: Punta Hermosa, Punta Negra und Asia", "cat_n_summer": "Sommerclubs", "ask_price": "Preise: Concierge kontaktieren", "summer_req": "Zur Reservierung den Concierge kontaktieren.", "f_mkt": "Ich möchte Neuigkeiten und Angebote von One In Experience per E-Mail erhalten (optional).", "seo_title": "Restaurants, Bars und Clubs in Lima reservieren | One In Experience", "seo_desc": "Planen Sie Ihren Tag oder Abend in Lima mit privatem Concierge: Partnerrestaurants, Bars, Rooftops und Clubs. Bestätigung per WhatsApp.", "nav": ["Buchen", "Events", "Mitgliedschaften", "Über uns", "Kontakt", "Warenkorb", "Concierge rund um die Uhr"]}, "ru": {"summer_h": "Летние клубы", "summer_sub": "К югу от Лимы: Punta Hermosa, Punta Negra и Asia", "cat_n_summer": "летних клубов", "ask_price": "Цены: уточняйте у консьержа", "summer_req": "Для бронирования свяжитесь с консьержем.", "f_mkt": "Хочу получать новости и предложения One In Experience по e-mail (необязательно).", "seo_title": "Бронирование ресторанов, баров и клубов в Лиме | One In Experience", "seo_desc": "Спланируйте день или вечер в Лиме с личным консьержем: рестораны-партнёры, бары, руфтопы и клубы. Подтверждение в WhatsApp.", "nav": ["Бронирование", "События", "Членство", "О нас", "Контакты", "Корзина", "Консьерж 24/7"]}, "zh": {"summer_h": "夏季夜店", "summer_sub": "利马以南：Punta Hermosa、Punta Negra 与 Asia", "cat_n_summer": "家夏季夜店", "ask_price": "价格：请联系礼宾", "summer_req": "预订请联系礼宾。", "f_mkt": "我愿意通过邮件接收 One In Experience 的资讯与优惠（选填）。", "seo_title": "预订利马餐厅、酒吧与夜店 | One In Experience", "seo_desc": "由私人礼宾规划您在利马的一天或一晚：合作餐厅、酒吧、露台与夜店。提交需求后通过 WhatsApp 确认。", "nav": ["预订", "活动", "会员", "关于我们", "联系我们", "购物袋", "礼宾 24/7 在线"]}};
+for(var _l in OIE_I18N_ADD2) for(var _k in OIE_I18N_ADD2[_l]) OIE_I18N[_l][_k]=OIE_I18N_ADD2[_l][_k];
 var V=OIE_VENUES.filter(function(v){return v.on!==false});
 var X=OIE_SIGNATURE;
 var KEY="oie_route_v1";
@@ -864,7 +890,7 @@ function pickLang(){
 }
 var L=pickLang();
 function t(k,vars){ var s=(OIE_I18N[L]&&OIE_I18N[L][k])||OIE_I18N.en[k]||k; if(vars) for(var x in vars) s=s.replace("{"+x+"}",vars[x]); return s; }
-function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+function esc(s){ if(s&&typeof s==="object") s=s[L]||s.en; return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
 
 /* ---------- time helpers ---------- */
 function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); }
@@ -896,14 +922,16 @@ var OCC=["proposal","birthday","anniv","bachelor","date","other"];
 var TIMES=["18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30","00:00"];
 var TIMES_DAY=["12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30"].concat(TIMES); // dining: lunch + dinner
 function startTimes(){ return S.line==="nightlife"?TIMES:TIMES_DAY; }
-function lvl(n){ return "$$$$".slice(0,n); }
+function lvl(n){ return "$$$$".slice(0,n||0); }
+function metaTxt(item){ return esc(item.c)+" · "+esc(item.di)+(item.lv?" · "+lvl(item.lv):""); }
+function reqText(item){ return t(item.summer?"summer_req":"on_request"); }
 function lineName(item){ var k=kindOf(item); return k==="exp"?"ONE IN SIGNATURE":(item.l==="d"?"ONE IN DINING":"ONE IN NIGHTLIFE"); }
 function lineShort(item){ var k=kindOf(item); return k==="exp"?"SIGNATURE":(item.l==="d"?"DINING":"NIGHTLIFE"); }
 function money(n){ try{ return new Intl.NumberFormat("en-US",{style:"currency",currency:CFG.currency,maximumFractionDigits:0}).format(n) }catch(e){ return "$"+n } }
 function usd(n){ return "$"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 /* VIP table: price fixed by category ($$ 500 · $$$ 800 · $$$$ 1,100 for 8-10 guests) */
 function vipPrice(item){ return item.boxPrice||(CFG.vipPrices&&CFG.vipPrices[item.lv])||CFG.boxVipPrice; }
-function vipText(item){ return t("vip_label",{x:usd(vipPrice(item))})+(item.lv>=4?" "+t("vip_size"):""); }
+function vipText(item){ if(item.priceText) return item.priceText[L]||item.priceText.en; if(item.summer) return t("ask_price"); return t("vip_label",{x:usd(vipPrice(item))})+(item.lv>=4?" "+t("vip_size"):""); }
 function musicText(item){ if(!item.md) return ""; return item.md[L]||item.md.en||""; }
 function paxTxt(){ return S.pax+" "+(S.pax==1?t("person"):t("people")); }
 function summary(){
@@ -954,7 +982,7 @@ function visible(item){
   if(k==="exp") return has(m-150,m+120);
   return has(m,m+300);
 }
-function score(item){ var s=0; if(S.mood&&moods(item).indexOf(S.mood)>-1) s+=10; if(S.music.length&&(item.mu||[]).some(function(x){return S.music.indexOf(x)>-1})) s+=8; s+=item.lv; if(item.img) s+=1; return s; }
+function score(item){ var s=0; if(S.mood&&moods(item).indexOf(S.mood)>-1) s+=10; if(S.music.length&&(item.mu||[]).some(function(x){return S.music.indexOf(x)>-1})) s+=8; s+=(item.lv||0); if(item.img) s+=1; return s; }
 function sorted(list){ return list.slice().sort(function(a,b){ return score(b)-score(a) }); }
 
 /* ---------- route ---------- */
@@ -1091,12 +1119,12 @@ function vPlan(){
 }
 function card(item){
   var k=kindOf(item), added=inRoute(item.id), perk=(item.p&&item.p.length)?(t("partner")+": "+item.p[0][0]):t("card_perk");
-  var meta=esc(item.c)+" · "+esc(item.di)+" · "+lvl(item.lv);
+  var meta=metaTxt(item);
   var btn=item.req?'<button class="btn-w" data-act="ask" data-v="'+item.id+'">'+esc(t("ask_concierge"))+'</button>':
     (k==="club"?'<a class="btn-w'+(added?" on":"")+'" style="text-decoration:none" href="#/venue/'+item.id+'">'+esc(added?t("added"):t("book_opts"))+'</a>':
     '<button class="btn-w'+(added?" on":"")+'" data-act="add" data-v="'+item.id+'">'+esc(added?t("added"):t("add"))+'</button>');
   var extra=(k==="club"?'<div class="vip">'+esc(vipText(item))+'</div>':'')+(item.md?'<div class="music"><b>'+esc(t("music_lbl"))+'</b>'+esc(musicText(item))+'</div>':'');
-  return '<div class="card">'+ph(item)+(k==="exp"?'<div class="eyebrow" style="margin-top:12px">SIGNATURE</div>':'')+'<h3 class="notranslate" translate="no"'+(k==="exp"?' style="margin-top:4px"':'')+'>'+esc(item.n)+'</h3><div class="meta">'+meta+'</div>'+extra+'<div class="perk">'+esc(item.req?t("on_request"):perk)+'</div><div class="acts">'+btn+'<a class="btn-g" href="#/venue/'+item.id+'">'+esc(t("view"))+'</a></div></div>';
+  return '<div class="card">'+ph(item)+(k==="exp"?'<div class="eyebrow" style="margin-top:12px">SIGNATURE</div>':'')+'<h3 class="notranslate" translate="no"'+(k==="exp"?' style="margin-top:4px"':'')+'>'+esc(item.n)+'</h3><div class="meta">'+meta+'</div>'+extra+'<div class="perk">'+esc(item.req?reqText(item):perk)+'</div><div class="acts">'+btn+'<a class="btn-g" href="#/venue/'+item.id+'">'+esc(t("view"))+'</a></div></div>';
 }
 function section(title,sub,items){
   return '<div class="sect"><h2>'+esc(title)+'</h2><div class="sub">'+esc(sub)+'</div>'+(items.length?'<div class="cards">'+items.map(card).join("")+'</div>':'<div class="empty">'+esc(t("none_found"))+'</div>')+'</div>';
@@ -1105,7 +1133,7 @@ function vPlaces(){
   var night=nightOnly(); if(night&&S.tab==="rest") S.tab="all";
   var tab=S.tab, rest=night?[]:sorted(V.filter(function(v){return kindOf(v)==="rest"&&visible(v)})),
     bars=sorted(V.filter(function(v){return kindOf(v)==="bar"&&visible(v)})),
-    clubs=sorted(V.filter(function(v){return kindOf(v)==="club"&&visible(v)})),
+    clubsAll=sorted(V.filter(function(v){return kindOf(v)==="club"&&visible(v)})), clubs=clubsAll.filter(function(v){return !v.summer}), summer=clubsAll.filter(function(v){return v.summer}),
     exps=X.filter(function(x){ return (!S.levels.length||S.levels.indexOf(x.lv)>-1) && (tab==="exp"||visible(x)) });
   var tabs=night?["all","bars","exp"]:["all","rest","bars","exp"];
   var h=top('<a href="#/plan">'+esc(t("bc_plan"))+'</a> › '+esc(t("bc_places")))+
@@ -1115,7 +1143,7 @@ function vPlaces(){
     '<div class="label" style="margin-top:14px">'+esc(t("price_level"))+'</div><div class="chips">'+[2,3,4].map(function(n){return chip("level",n,S.levels.indexOf(n)>-1,lvl(n))}).join("")+'</div>'+
     ((tab==="all"||tab==="bars")&&S.line!=="dining"?musicChips():'');
   if(tab==="all"||tab==="rest") { if(!night) h+=section(t("rest_h"),t("rest_sub"),rest); }
-  if(tab==="all"||tab==="bars"){ h+=section(t("bars_h"),t("bars_sub"),bars); if(clubs.length||S.types.indexOf("party")>-1||night) h+=section(t("clubs_h"),t("clubs_sub"),clubs); }
+  if(tab==="all"||tab==="bars"){ h+=section(t("bars_h"),t("bars_sub"),bars); if(clubs.length||S.types.indexOf("party")>-1||night) h+=section(t("clubs_h"),t("clubs_sub"),clubs); if(summer.length) h+=section(t("summer_h"),t("summer_sub"),summer); }
   if((tab==="all"&&exps.length)||tab==="exp") h+=section(t("exp_h"),t("exp_sub"),exps);
   var n=S.stops.length;
   h+='<div class="bar"><div class="in"><span><b>'+esc(n===1?t("route_1"):t("route_n",{n:n}))+'</b></span><a class="btn btn-p" href="#/route">'+esc(t("continue_route"))+'</a></div></div>';
@@ -1124,16 +1152,16 @@ function vPlaces(){
 /* All products (Hostinger "Book" page): Dining / Nightlife catalogue embedded as an iframe.
    URL: ?view=catalog&line=dining | ?view=catalog&line=nightlife  -> same card format, horizontal row */
 function vCatalog(line){
-  var night=line==="nightlife";
-  var list=V.filter(function(v){ var k=kindOf(v); return night?(v.l==="n"&&(k==="bar"||k==="club")):(k==="rest"); });
+  var summer=line==="summer", night=line==="nightlife"||summer;
+  var list=V.filter(function(v){ var k=kindOf(v); if(!!v.summer!==summer) return false; return night?(v.l==="n"&&(k==="bar"||k==="club")):(k==="rest"); });
   var base=location.origin+location.pathname+"?line="+(night?"nightlife":"dining");
   function c(item){
     var k=kindOf(item), perk=(item.p&&item.p.length)?(t("partner")+": "+item.p[0][0]):t("card_perk");
-    var meta=esc(item.c)+" · "+esc(item.di)+" · "+lvl(item.lv);
+    var meta=metaTxt(item);
     var extra=(k==="club"?'<div class="vip">'+esc(vipText(item))+'</div>':'')+(item.md?'<div class="music"><b>'+esc(t("music_lbl"))+'</b>'+esc(musicText(item))+'</div>':'');
-    return '<div class="card">'+ph(item)+'<h3 class="notranslate" translate="no">'+esc(item.n)+'</h3><div class="meta">'+meta+'</div>'+extra+'<div class="perk">'+esc(item.req?t("on_request"):perk)+'</div><div class="acts"><a class="btn-w" target="_blank" rel="noopener" href="'+esc(base+"#/venue/"+item.id)+'">'+esc(t("view"))+' ›</a></div></div>';
+    return '<div class="card">'+ph(item)+'<h3 class="notranslate" translate="no">'+esc(item.n)+'</h3><div class="meta">'+meta+'</div>'+extra+'<div class="perk">'+esc(item.req?reqText(item):perk)+'</div><div class="acts"><a class="btn-w" target="_blank" rel="noopener" href="'+esc(base+"#/venue/"+item.id)+'">'+esc(t("view"))+' ›</a></div></div>';
   }
-  return '<div class="cat-h"><div><div class="eyebrow">'+(night?"ONE IN NIGHTLIFE":"ONE IN DINING")+'</div><h2>'+esc(night?t("cat_night"):t("cat_dining"))+'</h2></div><span class="small">'+list.length+' '+esc(night?t("cat_n_venues"):t("cat_n_rest"))+'</span></div>'+
+  return '<div class="cat-h"><div><div class="eyebrow">'+(night?"ONE IN NIGHTLIFE":"ONE IN DINING")+'</div><h2>'+esc(summer?t("summer_h"):(night?t("cat_night"):t("cat_dining")))+'</h2></div><span class="small">'+list.length+' '+esc(summer?t("cat_n_summer"):(night?t("cat_n_venues"):t("cat_n_rest")))+'</span></div>'+
     '<div class="cat-row">'+list.map(c).join("")+'</div>';
 }
 function occSelect(cur,act,id){
@@ -1148,13 +1176,13 @@ function vVenue(id){
   if(!pend.time && sl.length) pend.time=nextSlot(it);
   if(pend.time && sl.length && sl.map(fmt).indexOf(pend.time)<0){ var pm=tm(pend.time), best=sl[0]; sl.forEach(function(x){ if(Math.abs(x-pm)<Math.abs(best-pm)) best=x; }); pend.time=fmt(best); }
   var perks=(it.p&&it.p.length)?'<div class="box2">'+it.p.map(function(p){return '<div class="mini"><h3 style="font-size:15px;margin-bottom:6px">'+esc(p[0])+'</h3><span class="small">'+esc(p[1]||"")+'</span></div>'}).join("")+'</div>':'<div class="mini" style="margin-top:10px">'+esc(t("benefits_fallback"))+'</div>';
-  var mq=encodeURIComponent(it.n+", "+String(it.a||"").replace(/\s*\(.*\)\s*/g," ")+", Lima, Perú");
-  var map=(it.req||k==="exp")?'<div class="mini"></div>':'<div class="mapw"><iframe class="map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q='+mq+'&hl='+L+'&z=16&output=embed" title="Google Maps · '+esc(it.n)+'"></iframe><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+mq+'">'+esc(t("map_open"))+' ›</a></div>';
+  var mq=encodeURIComponent(it.mapq?it.mapq+", Perú":it.n+", "+String(it.a||"").replace(/\s*\(.*\)\s*/g," ")+", Lima, Perú");
+  var map=((it.req&&!it.summer)||k==="exp")?'<div class="mini"></div>':'<div class="mapw"><iframe class="map" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="https://www.google.com/maps?q='+mq+'&hl='+L+'&z=16&output=embed" title="Google Maps · '+esc(it.n)+'"></iframe><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+mq+'">'+esc(t("map_open"))+' ›</a></div>';
   var left='<div>'+'<div class="eyebrow">'+lineName(it)+(k==="exp"?'':' · '+esc(t("partner")))+'</div>'+
-    '<h1 class="notranslate" translate="no">'+esc(it.n)+'</h1><div class="chips">'+[it.c,it.di,lvl(it.lv)].map(function(x){return '<span class="chip sm">'+esc(x)+'</span>'}).join("")+'</div>'+
+    '<h1 class="notranslate" translate="no">'+esc(it.n)+'</h1><div class="chips">'+[it.c,it.di,lvl(it.lv)].filter(Boolean).map(function(x){return '<span class="chip sm">'+esc(x)+'</span>'}).join("")+'</div>'+
     '<div class="vsec"><h2>'+esc(t("about"))+'</h2><p>'+esc(it.d)+'</p></div>'+
     (it.md?'<div class="vsec"><h2>'+esc(t("music"))+'</h2><p>'+esc(musicText(it))+'</p></div>':'')+
-    (k==="club"?'<div class="vsec"><h2>'+esc(t("box_title"))+'</h2><p>'+esc(it.req?t("on_request"):t("box_text"))+'</p><p class="vip" style="font-size:15px">'+esc(vipText(it))+'</p>'+(S.pax>10&&!it.req&&pend.o==="vip"?'<p class="hint">'+esc(t("warn_box"))+'</p>':'')+'</div>':'')+
+    (k==="club"?'<div class="vsec"><h2>'+esc(t("box_title"))+'</h2><p>'+esc(it.req?reqText(it):t("box_text"))+'</p><p class="vip" style="font-size:15px">'+esc(vipText(it))+'</p>'+(S.pax>10&&!it.req&&pend.o==="vip"?'<p class="hint">'+esc(t("warn_box"))+'</p>':'')+'</div>':'')+
     '<div class="vsec"><h2>'+esc(t("address_hours"))+'</h2><div class="box2"><div class="mini"><b>'+esc(t("addr"))+'</b>'+esc(it.a||"—")+'<br><br><b>'+esc(t("hrs"))+'</b>'+esc(it.ht)+'</div>'+map+'</div></div>'+
     (k==="exp"?'':'<div class="vsec"><h2>'+esc(t("benefits"))+'</h2>'+perks+'</div>')+'</div>';
   var chips=sl.length?tsl("tsl-vtime",id,sl.map(fmt),pend.time):'<div class="small">'+esc(d==null?t("need_dt"):t("no_slots"))+'</div>';
@@ -1215,6 +1243,7 @@ function inviteBox(show){
   var bd=businessDaysUntil(), short=bd!==null&&bd<3;
   return '<div class="invite'+(show?" show":"")+'" id="oie-invite" role="note"><div class="eyebrow">'+esc(t("invite_eyebrow"))+'</div><p>'+esc(t("invite_text"))+'</p>'+(short?'<p class="short">'+esc(t("invite_short"))+'</p>':'')+'</div>';
 }
+function mktBox(c){ return '<label class="chk full"><input type="checkbox" id="oie-marketing" data-f="marketing"'+(c.marketing?" checked":"")+'>'+esc(t("f_mkt"))+'</label>'; }
 function vSend(){
   if(!S.stops.length){ setTimeout(function(){go("#/route")},0); return ""; }
   var pl=priceLines(), c=S.cust, ref=refCode();
@@ -1231,7 +1260,7 @@ function vSend(){
     (hasGL?'<div class="full"><label for="oie-ig">'+esc(t("f_ig_req"))+' <span class="req">*</span></label><input id="oie-ig" data-f="ig" type="text" required autocomplete="off" autocapitalize="off" placeholder="'+esc(t("f_ig_ph"))+'" value="'+esc(c.ig||"")+'"><div class="gl-note">'+esc(t("gl_note"))+'</div></div>':'')+
     '<div class="full"><label for="oie-ref">'+esc(t("f_ref"))+'</label><input id="oie-ref" data-f="ref" type="text" value="'+esc(c.ref||ref)+'"></div>'+
     '<div class="full"><label for="oie-notes">'+esc(t("f_notes"))+'</label><textarea id="oie-notes" data-f="notes" rows="3">'+esc(c.notes)+'</textarea></div>'+
-    '<label class="chk full"><input type="checkbox" id="oie-consent" data-f="consent"'+(c.consent?" checked":"")+'>'+esc(t("f_consent"))+' <span class="req">*</span></label></div></div></div>'+
+    '<label class="chk full"><input type="checkbox" id="oie-consent" data-f="consent"'+(c.consent?" checked":"")+'>'+esc(t("f_consent"))+' <span class="req">*</span></label>'+mktBox(c)+'</div></div></div>'+
     '<aside class="panel"><h3>'+esc(t("myroute_today"))+'</h3>'+S.stops.map(function(s){var it=find(s.id);return '<div class="stop-h" style="margin:6px 0"><span class="stop-t">'+s.time+'</span><span class="stop-n notranslate" translate="no">'+esc(it?it.n:s.id)+'</span></div>'}).join("")+
     '<button class="btn btn-p" style="margin-top:16px" data-act="submit">'+esc(pl.total>0?t("confirm_pay"):t("confirm_free"))+'</button><div id="oie-err"></div><p class="small" style="margin:10px 0 0">'+esc(t("send_note"))+'</p></aside></div>';
 }
@@ -1290,7 +1319,7 @@ function vGL(id){
     '<div><label>'+esc(t("f_pax"))+' <span class="req">*</span></label><div class="stepper"><button data-act="pax" data-v="-1" aria-label="-">−</button><span>'+S.pax+'</span><button data-act="pax" data-v="1" aria-label="+">+</button></div></div>'+
     f("ig",t("f_ig_req"),"text",c.ig,' autocomplete="off" autocapitalize="off" placeholder="'+esc(t("f_ig_ph"))+'"',true)+
     '<div class="full"><label for="oie-notes">'+esc(t("f_notes"))+'</label><textarea id="oie-notes" data-f="notes" rows="2">'+esc(c.notes)+'</textarea></div>'+
-    '<label class="chk full"><input type="checkbox" id="oie-consent" data-f="consent"'+(c.consent?" checked":"")+'>'+esc(t("f_consent"))+' <span class="req">*</span></label></div>'+
+    '<label class="chk full"><input type="checkbox" id="oie-consent" data-f="consent"'+(c.consent?" checked":"")+'>'+esc(t("f_consent"))+' <span class="req">*</span></label>'+mktBox(c)+'</div>'+
     '<div class="gl-note" style="margin-top:12px">'+esc(t("gl_note"))+'</div>'+
     '<button class="btn btn-p" style="margin-top:16px" data-act="gl-submit" data-v="'+esc(id)+'">'+esc(t("gl_send"))+'</button><div id="oie-err"></div></div></div>';
 }
@@ -1307,7 +1336,7 @@ function submitGL(id){
   if(c.notes) lines.push(t("lbl_notes")+": "+c.notes);
   var text=lines.join("\n"), wa=waLink(text);
   var payload={source:"oie-route-builder",type:"guest-list",submitted_at:new Date().toISOString(),lang:L,ref:ref,
-    customer:{name:c.name,email:c.email,whatsapp:c.wa,country:c.country||"",hotel:c.hotel||"",instagram:ig,notes:c.notes||"",consent:true},
+    customer:{name:c.name,email:c.email,whatsapp:c.wa,country:c.country||"",hotel:c.hotel||"",instagram:ig,notes:c.notes||"",consent:true,marketing:!!c.marketing},
     plan:{date:S.date,start:"",types:["party"],mood:S.mood,music:S.music,guests:S.pax,business_days_ahead:businessDaysUntil()},
     stops:[{time:"",line:"ONE IN NIGHTLIFE",venue:it.n,venue_id:it.id,kind:"club",option:"gl",occasion:"",price:0}],
     total:0,currency:CFG.currency,has_quote_items:false,whatsapp_text:text,page:location.href};
@@ -1332,7 +1361,7 @@ function postNetlifyForm(payload,text){
     fd.append("hotel",c.hotel||""); fd.append("instagram",c.instagram||""); fd.append("ref",payload.ref||""); fd.append("notes",c.notes||"");
     fd.append("date",payload.plan.date||""); fd.append("start",payload.plan.start||""); fd.append("guests",String(payload.plan.guests));
     fd.append("lang",payload.lang); fd.append("route",text); fd.append("total",String(payload.total)+" "+payload.currency);
-    fd.append("payload",JSON.stringify(payload));
+    fd.append("marketing",c.marketing?"yes":"no"); fd.append("payload",JSON.stringify(payload));
     var same=false; try{ same=new URL(CFG.formUrl,location.href).origin===location.origin }catch(e){}
     fetch(CFG.formUrl,{method:"POST",mode:same?"same-origin":"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:fd.toString(),keepalive:true}).catch(function(){});
   }catch(e){}
@@ -1358,7 +1387,7 @@ function submit(){
   if(c.notes) lines.push(t("lbl_notes")+": "+c.notes);
   var text=lines.join("\n"), wa=waLink(text);
   var payload={source:"oie-route-builder",submitted_at:new Date().toISOString(),lang:L,ref:ref,
-    customer:{name:c.name,email:c.email,whatsapp:c.wa,country:c.country,hotel:c.hotel||"",instagram:ig,notes:c.notes,consent:true},
+    customer:{name:c.name,email:c.email,whatsapp:c.wa,country:c.country,hotel:c.hotel||"",instagram:ig,notes:c.notes,consent:true,marketing:!!c.marketing},
     plan:{date:S.date,start:S.start,types:S.types,mood:S.mood,music:S.music,guests:S.pax,business_days_ahead:businessDaysUntil()},
     stops:S.stops.map(function(s){var it=find(s.id); return {time:s.time,line:it?lineName(it):"",venue:it?it.n:s.id,venue_id:s.id,kind:s.k,option:sopt(s),occasion:s.occ||"",price:s.k==="club"?(sopt(s)==="vip"?(it?vipPrice(it):CFG.boxVipPrice):0):(s.k==="exp"?(it.price==null?null:it.price):(s.occ?CFG.specialFee:0))}}),
     total:pl.total,currency:CFG.currency,has_quote_items:pl.tbc,whatsapp_text:text,page:location.href};
@@ -1381,7 +1410,23 @@ function route(){
   var v=parts[0]||(P.view==="catalog"?"catalog":(P.line?"plan":"book")), html; CURV=v;
   if(v==="catalog") html=vCatalog(line||"dining"); else if(v==="plan") html=vPlan(); else if(v==="places") html=vPlaces(); else if(v==="venue") html=vVenue(parts[1]); else if(v==="route") html=vRoute(); else if(v==="send") html=vSend(); else if(v==="gl") html=vGL(parts[1]); else if(v==="done") html=vDone(); else html=vBook();
   ROOT.innerHTML='<div class="wrap">'+html+'</div>';
-  ROOT.setAttribute("lang",L);
+  ROOT.setAttribute("lang",L); siteLang();
+}
+/* page language, title, description, canonical, header and footer follow the chosen language */
+var SITE=["signature","events","memberships","about-us","contact-us"], SITE_ES=["es/reservar","es/eventos","es/membresias","es/sobre-nosotros","es/contacto"];
+function siteLang(){
+  if(EMBED) return;
+  try{
+    document.documentElement.lang=L==="zh"?"zh-Hans":L; document.title=t("seo_title");
+    var m=document.querySelector('meta[name="description"]'); if(m) m.content=t("seo_desc");
+    var c=document.querySelector('link[rel="canonical"]'); if(!c){ c=document.createElement("link"); c.rel="canonical"; document.head.appendChild(c); }
+    c.href=location.origin+"/"+(P.lang&&P.lang.toLowerCase()===L?"?lang="+L:"");
+    var N=t("nav"), base="https://oneinexperience.com/";
+    [".oie-hdr nav a","#oie-mnav a"].forEach(function(q){ [].forEach.call(document.querySelectorAll(q),function(a,i){ if(N[i]){ a.textContent=N[i]; a.href=base+(L==="es"?SITE_ES:SITE)[i]; } }); });
+    var bag=document.querySelector(".oie-hdr .bag"); if(bag){ bag.setAttribute("aria-label",N[5]); bag.querySelector("span").textContent=N[5]; }
+    var f=document.getElementById("oie-247"); if(f) f.textContent=N[6];
+    [["oie-f-dining","dining","es/dining"],["oie-f-signature","signature","es/reservar"],["oie-f-tailor","plan-your-trip","es/plan-your-trip"]].forEach(function(x){ var a=document.getElementById(x[0]); if(a) a.href=base+(L==="es"?x[2]:x[1]); });
+  }catch(e){}
 }
 function rerender(keepScroll){ var y=window.scrollY; route(); if(keepScroll) window.scrollTo(0,y); }
 var CUR=location.hash||"";
@@ -1419,7 +1464,7 @@ ROOT.addEventListener("click",function(e){
     case "back": e.preventDefault(); if(!EMBED&&NAV>0){ history.back(); } else go(BACK[CURV]||"#/book"); return;
     case "rm": removeStop(v); break;
     case "dock": var dk=document.getElementById("oie-dock"); if(dk) dk.classList.toggle("open"); return;
-    case "ask": var it=find(v); window.open(waLink(t("wa_intro").replace(/:$/,"")+" — "+(it?it.n:"")+(S.date?" · "+fmtDate()+" "+(S.start||""):"")+" · "+paxTxt()+(refCode()?" · "+t("lbl_ref")+": "+refCode():"")),"_blank","noopener"); return;
+    case "ask": var it=find(v); window.open(waLink(t("wa_intro").replace(/:$/,"")+" — "+(it?it.n+(it.summer?" ("+it.di+")":""):"")+(S.date?" · "+fmtDate()+" "+(S.start||""):"")+" · "+paxTxt()+(refCode()?" · "+t("lbl_ref")+": "+refCode():"")),"_blank","noopener"); return;
     case "to-send": if(S.stops.length) go("#/send"); return;
     case "submit": submit(); return;
     case "setlang": L=v; S.lang=v; S.langAsked=true; break;
@@ -1451,14 +1496,14 @@ ROOT.addEventListener("input",function(e){
 /* Hotel / place of stay: reveal the boutique invitation message as soon as the guest interacts with the field */
 ROOT.addEventListener("focusin",function(e){ if(e.target&&e.target.id==="oie-hotel"){ var b=document.getElementById("oie-invite"); if(b) b.classList.add("show"); } });
 
-/* Mobile: move the time line with the finger anywhere on it (iOS/Android) */
 route();
+document.addEventListener("DOMContentLoaded",siteLang); // the footer comes after this script
 })();
 </script>
 <footer class="oie-ftr"><div class="in">
 <div><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=63,fit=crop/fSZwg4JXkaVdJMhK/logo-v2---blanco-HVCxspzGuk9rdwDf.png" alt="One In Experience" onerror="this.outerHTML='<span style=&quot;font-family:Outfit,sans-serif;font-size:20px;color:#fff;letter-spacing:.04em&quot;>ONE IN <i>Experience</i></span>'"></div>
-<div class="col"><a href="https://oneinexperience.com/dining">Dining</a><a href="https://oneinexperience.com/nightlife">Nightlife</a><a href="https://oneinexperience.com/signature">Signature</a><a href="https://oneinexperience.com/plan-your-trip">Tailor Made</a></div>
-<div class="col"><p><a href="mailto:reservas@oneinexperience.com">reservas@oneinexperience.com</a></p><p><a href="https://wa.me/34603025078">WhatsApp +34 603 02 50 78</a></p><p>Concierge available 24/7</p><p><a href="https://www.instagram.com/oneinexperience/">@ONEINEXPERIENCE</a></p></div>
+<div class="col"><a id="oie-f-dining" href="https://oneinexperience.com/dining">Dining</a><a href="https://oneinexperience.com/nightlife">Nightlife</a><a id="oie-f-signature" href="https://oneinexperience.com/signature">Signature</a><a id="oie-f-tailor" href="https://oneinexperience.com/plan-your-trip">Tailor Made</a></div>
+<div class="col"><p><a href="mailto:reservas@oneinexperience.com">reservas@oneinexperience.com</a></p><p><a href="https://wa.me/34603025078">WhatsApp +34 603 02 50 78</a></p><p id="oie-247">Concierge available 24/7</p><p><a href="https://www.instagram.com/oneinexperience/">@ONEINEXPERIENCE</a></p></div>
 </div></footer>
 </div>
 </body></html>

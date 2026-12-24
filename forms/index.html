@@ -54,11 +54,11 @@ textarea{resize:vertical;min-height:96px}
 <!-- Netlify Forms registers these at deploy time -->
 <form name="oie-tailor-made" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input name="bot-field"><input name="name"><input name="last_name"><input name="email"><textarea name="message"></textarea><input name="interests">
-<input name="whatsapp"><input name="country"><input name="arrival"><input name="departure"><input name="flexible"><input name="guests"><input name="budget"><textarea name="summary"></textarea><input name="lang"><input name="page">
+<input name="whatsapp"><input name="country"><input name="arrival"><input name="departure"><input name="flexible"><input name="guests"><input name="budget"><textarea name="summary"></textarea><input name="lang"><input name="page"><input name="marketing">
 </form>
 <form name="oie-events" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input name="bot-field"><input name="name"><input name="last_name"><input name="email"><textarea name="message"></textarea><input name="event_type">
-<input name="whatsapp"><input name="country"><input name="event_date"><input name="flexible"><input name="destination"><input name="guests"><textarea name="summary"></textarea><input name="lang"><input name="page">
+<input name="whatsapp"><input name="country"><input name="event_date"><input name="flexible"><input name="destination"><input name="guests"><textarea name="summary"></textarea><input name="lang"><input name="page"><input name="marketing">
 </form>
 <div id="app"></div>
 </div>
@@ -76,6 +76,7 @@ var ES={"Name":"Nombre","Last name":"Apellidos","Your name":"Tu nombre","Your la
 "Destination / city":"Destino / ciudad","Number of guests":"Número de invitados",
 "Approximate budget":"Presupuesto aproximado","(USD, optional)":"(USD, opcional)",
 "I agree to be contacted by One In Experience about this request.":"Acepto que One In Experience me contacte sobre esta solicitud.",
+"I would like to receive news and offers from One In Experience by email (optional).":"Quiero recibir novedades y ofertas de One In Experience por email (opcional).",
 "Submit":"Enviar","Sending…":"Enviando…","Tap a day on the calendar":"Toca un día en el calendario",
 "Tap your arrival day, then your departure day":"Toca tu día de llegada y después el de salida","· now tap your departure day":"· ahora toca tu día de salida",
 "Gastronomy":"Gastronomía","Nightlife":"Vida nocturna","Nature":"Naturaleza","Culture":"Cultura","Wellness":"Bienestar","Celebration":"Celebración",
@@ -95,7 +96,7 @@ if(LANG==="es") new MutationObserver(function(){ translate(document.getElementBy
 if(Q.get("bg")==="none") document.documentElement.style.setProperty("--bg","transparent");
 var COUNTRIES="Argentina,Australia,Austria,Belgium,Bolivia,Brazil,Canada,Chile,China,Colombia,Costa Rica,Czech Republic,Denmark,Dominican Republic,Ecuador,Egypt,Finland,France,Germany,Greece,Guatemala,Hong Kong,India,Indonesia,Ireland,Israel,Italy,Japan,Kuwait,Lebanon,Luxembourg,Mexico,Monaco,Morocco,Netherlands,New Zealand,Norway,Panama,Paraguay,Peru,Philippines,Poland,Portugal,Puerto Rico,Qatar,Russia,Saudi Arabia,Singapore,South Africa,South Korea,Spain,Sweden,Switzerland,Taiwan,Thailand,Turkey,United Arab Emirates,United Kingdom,United States,Uruguay,Venezuela".split(",");
 document.getElementById("countries").innerHTML=COUNTRIES.map(function(c){return '<option value="'+c+'">'}).join("");
-var S={name:"",last:"",email:"",msg:"",wa:"",country:"",multi:[],one:"",d1:null,d2:null,flex:false,guests:KIND==="events"?50:2,budget:"",calM:null,consent:false};
+var S={name:"",last:"",email:"",msg:"",wa:"",country:"",multi:[],one:"",d1:null,d2:null,flex:false,guests:KIND==="events"?50:2,budget:"",calM:null,consent:false,marketing:false};
 var INTERESTS=["Gastronomy","Nightlife","Nature","Culture","Wellness","Celebration"];
 var EVTYPES=["Wedding in Peru","Corporate event","A very special occasion"];
 var CITIES=["Lima","Cusco","Paracas","Máncora","Arequipa","Other / not sure"];
@@ -138,6 +139,7 @@ function render(){
     '<div class="f"><div class="lab">Number of guests*</div><div class="stepper"><button type="button" data-act="g" data-v="-1" aria-label="Fewer guests">−</button><span>'+S.guests+'</span><button type="button" data-act="g" data-v="1" aria-label="More guests">+</button></div></div>'+
     (ev?'':'<div class="f"><div class="lab">Approximate budget <small>(USD, optional)</small></div><div class="chips">'+BUDGET_T.map(function(x){return chip("budget",x,S.budget===x)}).join("")+'</div></div>')+
     '<label class="chk" style="margin-bottom:14px"><input type="checkbox" data-k="consent"'+(S.consent?" checked":"")+'>I agree to be contacted by One In Experience about this request.</label>'+
+    '<label class="chk" style="margin-bottom:14px"><input type="checkbox" data-k="marketing"'+(S.marketing?" checked":"")+'>I would like to receive news and offers from One In Experience by email (optional).</label>'+
     '<input class="hp" name="bot-field" tabindex="-1" autocomplete="off">'+
     '<button class="btn" type="submit">Submit</button><div id="err"></div></form>';
   var app=document.getElementById("app"); app.innerHTML=h;
@@ -184,7 +186,7 @@ document.addEventListener("submit",function(e){
   fd.append("guests",String(S.guests)); if(!ev) fd.append("budget",S.budget);
   if(ev){ fd.append("event_type",S.one); fd.append("event_date",S.d1); fd.append("destination",dest.join(", ")); }
   else { fd.append("interests",S.multi.join(", ")); fd.append("arrival",S.d1); fd.append("departure",S.d2||""); }
-  fd.append("summary",lines.join("\n")); fd.append("lang",LANG); fd.append("page",document.referrer||location.href);
+  fd.append("marketing",S.marketing?"yes":"no"); fd.append("summary",lines.join("\n")); fd.append("lang",LANG); fd.append("page",document.referrer||location.href);
   var btn=document.querySelector(".btn"); btn.disabled=true; btn.textContent="Sending…";
   fetch("/forms/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:fd.toString()})
     .then(function(r){ if(!r.ok) throw new Error(r.status); document.getElementById("app").innerHTML='<div class="done"><h2>Thank you, '+esc(S.name)+'</h2><p>Your request is with our team. An advisor will reply with a first proposal within 24 hours, by email or WhatsApp.</p></div>'; try{window.scrollTo(0,0)}catch(x){} })
