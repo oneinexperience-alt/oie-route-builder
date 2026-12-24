@@ -186,14 +186,14 @@ function emails(form, d) {
         <p>Notas: ${esc(d.notes || "—")}</p>`),
     });
   } else {
-    const label = FORMS[form], text = form === "oie-contact" ? d.message : d.summary;
+    const label = FORMS[form], text = form === "oie-contact" ? "" : d.summary;
     Object.assign(guest, {
       subject: T.reqSubject,
       htmlContent: shell(`<p>${esc(T.hello(clean(d.name) || name))}</p><p>${form === "oie-contact" ? T.contactBody : T.reqBody}</p>${clean(text) ? box(text) : ""}<p>${T.sign}</p>`),
     });
     Object.assign(inner, {
       subject: `Nueva solicitud ${label} · ${name} · ${oneLine(d.event_date || d.arrival)}`,
-      htmlContent: shell(`<p><b>Nueva solicitud desde el formulario ${esc(label)}</b></p><p>${esc(name)} · ${esc(email)}${d.interests ? ` · ${esc(d.interests)}` : ""}</p>${box(text)}<p>Página: ${esc(d.page || "")}</p>`),
+      htmlContent: shell(`<p><b>Nueva solicitud desde el formulario ${esc(label)}</b></p><p>${esc(name)} · ${esc(email)}${d.whatsapp ? ` · Tel./WhatsApp ${esc(d.whatsapp)}` : ""}${d.interests ? `<br>${esc(d.interests)}` : ""}</p>${clean(text) ? box(text) : ""}<p>Página: ${esc(d.page || "")}</p>`),
     });
   }
   return team.length ? [guest, inner] : [guest];
