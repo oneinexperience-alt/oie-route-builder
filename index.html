@@ -133,6 +133,10 @@ font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:v
 #oie-rb .how li{display:flex;align-items:center;gap:10px;margin:9px 0}
 #oie-rb .how i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--wine);display:flex;align-items:center;justify-content:center;font-size:12px}
 #oie-rb select,#oie-rb input,#oie-rb textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px}
+#oie-rb .tsl{max-width:420px}
+#oie-rb .tsl select{font-size:16px;min-height:46px;cursor:pointer}
+#oie-rb .stop-c .tsl{flex:1;min-width:200px}
+#oie-rb .stop-c .tsl select{width:100%}
 #oie-rb select:focus,#oie-rb input:focus,#oie-rb textarea:focus{outline:1px solid var(--wine2)}
 #oie-rb .small{font-size:12.5px;color:var(--muted)}
 #oie-rb .stop{border-bottom:1px solid var(--line);padding:12px 0}
@@ -226,21 +230,6 @@ html.oie-cat-page body{background:#1a1a1a}
 #oie-rb .opt .tagf{display:inline-block;margin-left:6px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#f0b9c4;border:1px solid #7a3a48;border-radius:999px;padding:1px 7px;vertical-align:2px;font-weight:600}
 #oie-rb .opt .pr{color:#f3d9a4}
 /* --- sliding time picker --- */
-#oie-rb .tsl{max-width:420px;background:var(--card);border-radius:14px;padding:14px 16px 10px}
-#oie-rb .panel .tsl{background:var(--card2)}
-#oie-rb .tsl-v{font-family:'Outfit',system-ui,sans-serif;font-size:26px;font-weight:300;letter-spacing:.02em;text-align:center;line-height:1.2}
-#oie-rb .tsl-v.empty{font-family:'Poppins',sans-serif;font-size:13px;color:var(--muted);padding:8px 0 4px}
-#oie-rb .tsl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:6px 0 0;cursor:grab;border:0;padding:0;border-radius:0;box-shadow:none}
-#oie-rb .tsl input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--wine2) var(--pct,0%),#4a4343 var(--pct,0%));border-radius:2px}
-#oie-rb .tsl input[type=range]::-moz-range-track{height:2px;background:#4a4343;border-radius:2px}
-#oie-rb .tsl input[type=range]::-moz-range-progress{height:2px;background:var(--wine2)}
-#oie-rb .tsl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#f3eee8;border:4px solid var(--wine2);margin-top:-10px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-#oie-rb .tsl input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#f3eee8;border:4px solid var(--wine2)}
-#oie-rb .tsl input[type=range]:focus{outline:none}
-#oie-rb .tsl input[type=range]{touch-action:none;height:36px}
-#oie-rb .tsl-t{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.04em}
-#oie-rb .stop-c .tsl{flex:1;min-width:200px;padding:8px 12px 6px}
-#oie-rb .stop-c .tsl-v{font-size:18px}
 #oie-rb .gl-note{font-size:12.5px;color:#f0b9c4;margin-top:8px}
 @keyframes oieFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(max-width:900px){
@@ -745,32 +734,32 @@ var OIE_I18N_ADD={
 en:{back:"Back",opt_title:"Choose how to book",opt_res:"Reserve through us",opt_res_d:"Free. Your concierge books your table.",opt_vip:"VIP table",
 opt_gl:"Apply for a guest list",opt_gl_tag:"Girls only",opt_gl_d:"Women only. Free entry, subject to the venue's approval. Leave your details and we confirm on WhatsApp.",
 book_opts:"+ Booking options",apply_gl:"+ Apply for the guest list",l_gl:"Guest list application · girls only",tag_res:"RESERVATION",tag_gl:"GUEST LIST",
-f_ig:"Leave us your IG (optional)",f_ig_ph:"@yourinstagram",lbl_ig:"Instagram",slide_time:"Slide to choose a time",
+f_ig:"Leave us your IG (optional)",f_ig_ph:"@yourinstagram",lbl_ig:"Instagram",slide_time:"Choose a time",
 box_title:"How to book",box_text:"Reserve through your concierge, book a private VIP table or, for women only, apply for the guest list.",gl_note:"The guest list is for women only. Your concierge confirms every name."},
 es:{back:"Volver",opt_title:"Elige cómo reservar",opt_res:"Reserva a través de nosotros",opt_res_d:"Sin coste. Tu concierge reserva tu mesa.",opt_vip:"Mesa VIP",
 opt_gl:"Apply for a guest list",opt_gl_tag:"Solo chicas",opt_gl_d:"Solo para chicas. Entrada gratuita sujeta a aprobación del local. Déjanos tus datos y te confirmamos por WhatsApp.",
 book_opts:"+ Opciones de reserva",apply_gl:"+ Apply for the guest list",l_gl:"Solicitud de guest list · solo chicas",tag_res:"RESERVA",tag_gl:"GUEST LIST",
-f_ig:"Déjanos tu IG (opcional)",f_ig_ph:"@tuinstagram",lbl_ig:"Instagram",slide_time:"Desliza para elegir la hora",
+f_ig:"Déjanos tu IG (opcional)",f_ig_ph:"@tuinstagram",lbl_ig:"Instagram",slide_time:"Elige una hora",
 box_title:"Cómo reservar",box_text:"Reserva a través de tu concierge, reserva una mesa VIP privada o, solo para chicas, solicita entrar en la guest list.",gl_note:"La guest list es solo para chicas. Tu concierge confirma cada nombre."},
 fr:{back:"Retour",opt_title:"Choisissez comment réserver",opt_res:"Réserver avec nous",opt_res_d:"Gratuit. Votre concierge confirme votre table et votre entrée.",opt_vip:"Table VIP",
 opt_gl:"Apply for a guest list",opt_gl_tag:"Filles uniquement",opt_gl_d:"Réservé aux femmes. Entrée gratuite, sous réserve d'acceptation du lieu. Laissez vos coordonnées, nous confirmons sur WhatsApp.",
 book_opts:"+ Options de réservation",apply_gl:"+ Apply for the guest list",l_gl:"Demande de guest list · filles uniquement",tag_res:"RÉSERVATION",tag_gl:"GUEST LIST",
-f_ig:"Laissez-nous votre IG (facultatif)",f_ig_ph:"@votreinstagram",lbl_ig:"Instagram",slide_time:"Faites glisser pour choisir l'heure",
+f_ig:"Laissez-nous votre IG (facultatif)",f_ig_ph:"@votreinstagram",lbl_ig:"Instagram",slide_time:"Choisissez une heure",
 box_title:"Comment réserver",box_text:"Réservez via votre concierge, une table VIP privée ou, pour les femmes uniquement, demandez la guest list.",gl_note:"La guest list est réservée aux femmes. Votre concierge confirme chaque nom."},
 de:{back:"Zurück",opt_title:"Wählen Sie, wie Sie buchen",opt_res:"Über uns reservieren",opt_res_d:"Kostenlos. Ihr Concierge bestätigt Tisch und Einlass.",opt_vip:"VIP-Tisch",
 opt_gl:"Apply for a guest list",opt_gl_tag:"Nur für Frauen",opt_gl_d:"Nur für Frauen. Freier Eintritt nach Zustimmung des Lokals. Hinterlassen Sie Ihre Daten, wir bestätigen per WhatsApp.",
 book_opts:"+ Buchungsoptionen",apply_gl:"+ Apply for the guest list",l_gl:"Gästelisten-Anfrage · nur Frauen",tag_res:"RESERVIERUNG",tag_gl:"GUEST LIST",
-f_ig:"Ihr IG (optional)",f_ig_ph:"@ihrinstagram",lbl_ig:"Instagram",slide_time:"Schieben, um die Uhrzeit zu wählen",
+f_ig:"Ihr IG (optional)",f_ig_ph:"@ihrinstagram",lbl_ig:"Instagram",slide_time:"Uhrzeit wählen",
 box_title:"So buchen Sie",box_text:"Reservieren Sie über Ihren Concierge, buchen Sie einen privaten VIP-Tisch oder bewerben Sie sich (nur Frauen) für die Gästeliste.",gl_note:"Die Gästeliste ist nur für Frauen. Ihr Concierge bestätigt jeden Namen."},
 ru:{back:"Назад",opt_title:"Выберите способ бронирования",opt_res:"Забронировать через нас",opt_res_d:"Бесплатно. Консьерж подтвердит стол и вход.",opt_vip:"VIP-стол",
 opt_gl:"Apply for a guest list",opt_gl_tag:"Только для девушек",opt_gl_d:"Только для девушек. Бесплатный вход при одобрении заведения. Оставьте данные — мы подтвердим в WhatsApp.",
 book_opts:"+ Варианты бронирования",apply_gl:"+ Apply for the guest list",l_gl:"Заявка в guest list · только девушки",tag_res:"БРОНЬ",tag_gl:"GUEST LIST",
-f_ig:"Ваш IG (необязательно)",f_ig_ph:"@вашinstagram",lbl_ig:"Instagram",slide_time:"Сдвиньте, чтобы выбрать время",
+f_ig:"Ваш IG (необязательно)",f_ig_ph:"@вашinstagram",lbl_ig:"Instagram",slide_time:"Выберите время",
 box_title:"Как забронировать",box_text:"Бронируйте через консьержа, закажите приватный VIP-стол или, только для девушек, подайте заявку в guest list.",gl_note:"Guest list только для девушек. Консьерж подтверждает каждое имя."},
 zh:{back:"返回",opt_title:"选择预订方式",opt_res:"通过我们预订",opt_res_d:"免费。您的礼宾将确认座位与入场。",opt_vip:"VIP 卡座",
 opt_gl:"Apply for a guest list",opt_gl_tag:"仅限女士",opt_gl_d:"仅限女士。免费入场，需经场所批准。留下您的信息，我们将通过 WhatsApp 确认。",
 book_opts:"+ 预订选项",apply_gl:"+ Apply for the guest list",l_gl:"嘉宾名单申请 · 仅限女士",tag_res:"预订",tag_gl:"GUEST LIST",
-f_ig:"留下您的 IG（选填）",f_ig_ph:"@您的instagram",lbl_ig:"Instagram",slide_time:"滑动选择时间",
+f_ig:"留下您的 IG（选填）",f_ig_ph:"@您的instagram",lbl_ig:"Instagram",slide_time:"选择时间",
 box_title:"预订方式",box_text:"通过礼宾预订、预订私人 VIP 卡座，或（仅限女士）申请嘉宾名单。",gl_note:"嘉宾名单仅限女士。您的礼宾会确认每位来宾。"}
 };
 for(var _l in OIE_I18N_ADD){ if(OIE_I18N[_l]) for(var _k in OIE_I18N_ADD[_l]) OIE_I18N[_l][_k]=OIE_I18N_ADD[_l][_k]; }
@@ -1024,10 +1013,9 @@ function langSel(){
 function sopt(s){ return s.k==="club"?(s.o||"vip"):""; }
 function tsl(act,id,vals,cur){
   var i=vals.indexOf(cur), n=vals.length; if(!n) return "";
-  var pct=n>1&&i>-1?Math.round(i/(n-1)*100):0, mid=vals[Math.floor((n-1)/2)];
-  return '<div class="tsl"><div class="tsl-v'+(i<0?' empty':'')+'">'+(i<0?esc(t("slide_time")):esc(cur))+'</div>'+
-    '<input type="range" min="0" max="'+(n-1)+'" step="1" value="'+(i<0?0:i)+'" style="--pct:'+pct+'%" data-act="'+act+'" data-v="'+esc(id||"")+'" data-vals="'+vals.join(",")+'" aria-label="'+esc(t("start_time"))+'">'+
-    '<div class="tsl-t"><span>'+vals[0]+'</span>'+(n>2?'<span>'+mid+'</span>':'')+'<span>'+vals[n-1]+'</span></div></div>';
+  return '<div class="tsl"><select data-act="'+act+'" data-v="'+esc(id||"")+'" data-vals="'+vals.join(",")+'" aria-label="'+esc(t("start_time"))+'">'+
+    '<option value="" disabled'+(i<0?' selected':'')+'>'+esc(t("slide_time"))+'</option>'+
+    vals.map(function(x,k){return '<option value="'+k+'"'+(k===i?' selected':'')+'>'+esc(x)+'</option>'}).join("")+'</select></div>';
 }
 var CURV="book", NAV=0;
 var BACK={plan:"#/book",places:"#/plan",venue:"#/places",route:"#/places",send:"#/route",done:"#/plan"};
@@ -1448,7 +1436,7 @@ ROOT.addEventListener("change",function(e){
   if(a==="vocc"){ pend.occ=el.value; rerender(true); return; }
   if(a==="socc"){ S.stops.forEach(function(s){ if(s.id===v) s.occ=el.value; }); save(); rerender(true); return; }
   if(a==="sopt"){ S.stops.forEach(function(s){ if(s.id===v) s.o=el.value; }); save(); rerender(true); return; }
-  if(a&&a.indexOf("tsl-")===0){ var tv=el.getAttribute("data-vals").split(",")[+el.value];
+  if(a&&a.indexOf("tsl-")===0){ if(el.value==="") return; setTimeout(function(){ var f=ROOT.querySelector('[data-act="'+a+'"][data-v="'+(v||"")+'"]'); if(f) try{ f.focus({preventScroll:true}) }catch(x){} },0); var tv=el.getAttribute("data-vals").split(",")[+el.value];
     if(a==="tsl-start") S.start=tv;
     else if(a==="tsl-vtime"){ pend.time=tv; rerender(true); return; }
     else if(a==="tsl-stime"){ S.stops.forEach(function(s){ if(s.id===v) s.time=tv; }); sortStops(); }
@@ -1458,19 +1446,12 @@ ROOT.addEventListener("change",function(e){
 });
 ROOT.addEventListener("input",function(e){
   var ta=e.target.getAttribute&&e.target.getAttribute("data-act");
-  if(ta&&ta.indexOf("tsl-")===0){ var r=e.target, vals=r.getAttribute("data-vals").split(","), box=r.parentNode.querySelector(".tsl-v"); if(box){ box.textContent=vals[+r.value]; box.classList.remove("empty"); } r.style.setProperty("--pct",(vals.length>1?Math.round(r.value/(vals.length-1)*100):0)+"%"); return; }
+  if(ta&&ta.indexOf("tsl-")===0) return;
   var f=e.target.getAttribute("data-f"); if(f&&e.target.type!=="checkbox"){ S.cust[f]=e.target.value; save(); } if(e.target.classList&&e.target.classList.contains("bad")) clearErr(e.target); });
 /* Hotel / place of stay: reveal the boutique invitation message as soon as the guest interacts with the field */
 ROOT.addEventListener("focusin",function(e){ if(e.target&&e.target.id==="oie-hotel"){ var b=document.getElementById("oie-invite"); if(b) b.classList.add("show"); } });
 
 /* Mobile: move the time line with the finger anywhere on it (iOS/Android) */
-function tslTouch(e){ var r=e.target; if(!r||!r.matches||!r.matches(".tsl input[type=range]")) return null;
-  var t=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0]); if(!t) return null;
-  var bx=r.getBoundingClientRect(), mn=+r.min||0, mx=+r.max, p=Math.min(1,Math.max(0,(t.clientX-bx.left)/bx.width)), v=Math.round(mn+p*(mx-mn));
-  if(+r.value!==v){ r.value=v; r.dispatchEvent(new Event("input",{bubbles:true})); } return r; }
-ROOT.addEventListener("touchstart",function(e){ if(tslTouch(e)) e.preventDefault(); },{passive:false});
-ROOT.addEventListener("touchmove",function(e){ if(tslTouch(e)) e.preventDefault(); },{passive:false});
-ROOT.addEventListener("touchend",function(e){ var r=tslTouch(e); if(r){ e.preventDefault(); r.dispatchEvent(new Event("change",{bubbles:true})); } },{passive:false});
 route();
 })();
 </script>

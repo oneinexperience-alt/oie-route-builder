@@ -36,18 +36,6 @@ textarea{resize:vertical;min-height:96px}
 .sel{font-size:13.5px;color:var(--muted);margin-top:10px}.sel b{color:var(--text);font-weight:500}
 .chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin-top:10px;cursor:pointer}
 .chk input{margin-top:3px;accent-color:#9b2430}
-/* time slider */
-.tsl{max-width:420px;background:var(--card);border:1px solid #2a2424;border-radius:14px;padding:14px 16px 10px}
-.tsl-v{font-family:'Outfit',sans-serif;font-size:26px;font-weight:300;text-align:center;line-height:1.2}
-.tsl-v.empty{font-family:'Poppins',sans-serif;font-size:13px;color:var(--muted);padding:8px 0 4px}
-.tsl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:6px 0 0;cursor:grab;border:0;padding:0}
-.tsl input[type=range]:focus{outline:none}
-.tsl input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--wine2) var(--pct,0%),#4a4343 var(--pct,0%));border-radius:2px}
-.tsl input[type=range]::-moz-range-track{height:2px;background:#4a4343}
-.tsl input[type=range]::-moz-range-progress{height:2px;background:var(--wine2)}
-.tsl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#f3eee8;border:4px solid var(--wine2);margin-top:-10px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.tsl input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#f3eee8;border:4px solid var(--wine2)}
-.tsl-t{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 /* stepper */
 .stepper{display:flex;align-items:center;gap:16px}
 .stepper button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--text);font-size:18px;cursor:pointer}
@@ -70,7 +58,7 @@ textarea{resize:vertical;min-height:96px}
 </form>
 <form name="oie-events" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input name="bot-field"><input name="name"><input name="last_name"><input name="email"><textarea name="message"></textarea><input name="event_type">
-<input name="whatsapp"><input name="country"><input name="event_date"><input name="flexible"><input name="start_time"><input name="destination"><input name="guests"><input name="budget"><textarea name="summary"></textarea><input name="lang"><input name="page">
+<input name="whatsapp"><input name="country"><input name="event_date"><input name="flexible"><input name="destination"><input name="guests"><textarea name="summary"></textarea><input name="lang"><input name="page">
 </form>
 <div id="app"></div>
 </div>
@@ -85,12 +73,11 @@ var ES={"Name":"Nombre","Last name":"Apellidos","Your name":"Tu nombre","Your la
 "Message":"Mensaje","Tell us about your plans":"Cuéntanos tus planes","Event type":"Tipo de evento","Interests":"Intereses",
 "WhatsApp (with country code)":"WhatsApp (con prefijo internacional)","Country of residence":"País de residencia","Start typing…":"Empieza a escribir…",
 "Approximate date":"Fecha aproximada","Travel dates":"Fechas del viaje","My dates are flexible":"Mis fechas son flexibles",
-"Approximate start time":"Hora de inicio aproximada","(optional)":"(opcional)","Destination / city":"Destino / ciudad","Number of guests":"Número de invitados",
+"Destination / city":"Destino / ciudad","Number of guests":"Número de invitados",
 "Approximate budget":"Presupuesto aproximado","(USD, optional)":"(USD, opcional)",
 "I agree to be contacted by One In Experience about this request.":"Acepto que One In Experience me contacte sobre esta solicitud.",
 "Submit":"Enviar","Sending…":"Enviando…","Tap a day on the calendar":"Toca un día en el calendario",
 "Tap your arrival day, then your departure day":"Toca tu día de llegada y después el de salida","· now tap your departure day":"· ahora toca tu día de salida",
-"Slide to choose a time (optional)":"Desliza para elegir una hora (opcional)",
 "Gastronomy":"Gastronomía","Nightlife":"Vida nocturna","Nature":"Naturaleza","Culture":"Cultura","Wellness":"Bienestar","Celebration":"Celebración",
 "Wedding in Peru":"Boda en Perú","Corporate event":"Evento corporativo","A very special occasion":"Una ocasión muy especial","Other / not sure":"Otro / no lo sé",
 "Please complete the fields marked with *, choose the event type, a date and a destination, and accept to be contacted.":"Completa los campos marcados con *, elige el tipo de evento, una fecha y un destino, y acepta que te contactemos.",
@@ -108,13 +95,11 @@ if(LANG==="es") new MutationObserver(function(){ translate(document.getElementBy
 if(Q.get("bg")==="none") document.documentElement.style.setProperty("--bg","transparent");
 var COUNTRIES="Argentina,Australia,Austria,Belgium,Bolivia,Brazil,Canada,Chile,China,Colombia,Costa Rica,Czech Republic,Denmark,Dominican Republic,Ecuador,Egypt,Finland,France,Germany,Greece,Guatemala,Hong Kong,India,Indonesia,Ireland,Israel,Italy,Japan,Kuwait,Lebanon,Luxembourg,Mexico,Monaco,Morocco,Netherlands,New Zealand,Norway,Panama,Paraguay,Peru,Philippines,Poland,Portugal,Puerto Rico,Qatar,Russia,Saudi Arabia,Singapore,South Africa,South Korea,Spain,Sweden,Switzerland,Taiwan,Thailand,Turkey,United Arab Emirates,United Kingdom,United States,Uruguay,Venezuela".split(",");
 document.getElementById("countries").innerHTML=COUNTRIES.map(function(c){return '<option value="'+c+'">'}).join("");
-var S={name:"",last:"",email:"",msg:"",wa:"",country:"",multi:[],one:"",d1:null,d2:null,flex:false,time:null,guests:KIND==="events"?50:2,budget:"",calM:null,consent:false};
+var S={name:"",last:"",email:"",msg:"",wa:"",country:"",multi:[],one:"",d1:null,d2:null,flex:false,guests:KIND==="events"?50:2,budget:"",calM:null,consent:false};
 var INTERESTS=["Gastronomy","Nightlife","Nature","Culture","Wellness","Celebration"];
 var EVTYPES=["Wedding in Peru","Corporate event","A very special occasion"];
 var CITIES=["Lima","Cusco","Paracas","Máncora","Arequipa","Other / not sure"];
 var BUDGET_T=["Under $5,000","$5,000 – $15,000","$15,000 – $30,000","Over $30,000"];
-var BUDGET_E=["Under $20,000","$20,000 – $50,000","$50,000 – $100,000","Over $100,000"];
-var TIMES=[]; for(var m=8*60;m<=23*60;m+=30) TIMES.push(p2(Math.floor(m/60))+":"+p2(m%60));
 var dest=[];
 function p2(n){return (n<10?"0":"")+n}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -135,10 +120,6 @@ function calendar(){
     h+='<button type="button" data-act="day" data-v="'+v+'"'+(cls?' class="'+cls+'"':'')+(v<t?" disabled":"")+'>'+d+'</button>'; }
   return h+'</div></div>';
 }
-function tsl(vals,cur){
-  var i=vals.indexOf(cur), n=vals.length, pct=i>-1?Math.round(i/(n-1)*100):0;
-  return '<div class="tsl"><div class="tsl-v'+(i<0?" empty":"")+'">'+(i<0?"Slide to choose a time (optional)":cur)+'</div><input type="range" min="0" max="'+(n-1)+'" value="'+(i<0?0:i)+'" style="--pct:'+pct+'%" data-act="time" aria-label="Start time"><div class="tsl-t"><span>'+vals[0]+'</span><span>'+vals[Math.floor((n-1)/2)]+'</span><span>'+vals[n-1]+'</span></div></div>';
-}
 function inp(id,lab,type,val,ph,req){ return '<div class="f"><label for="'+id+'">'+lab+(req?"*":"")+'</label><input id="'+id+'" data-k="'+id+'" type="'+type+'" value="'+esc(val)+'" placeholder="'+esc(ph||"")+'"'+(id==="country"?' list="countries" autocomplete="country-name"':'')+(id==="wa"?' inputmode="tel" autocomplete="tel"':'')+(id==="email"?' autocomplete="email"':'')+'></div>'; }
 function render(){
   var ev=KIND==="events", dateTxt;
@@ -152,10 +133,10 @@ function render(){
     '<div class="row">'+inp("wa","WhatsApp (with country code)","tel",S.wa,"+44 7700 900000",1)+inp("country","Country of residence","text",S.country,"Start typing…",1)+'</div>'+
     '<div class="f"><div class="lab">'+(ev?"Approximate date*":"Travel dates*")+'</div>'+calendar()+'<div class="sel">'+dateTxt+'</div>'+
       '<label class="chk"><input type="checkbox" data-k="flex"'+(S.flex?" checked":"")+'>My dates are flexible</label></div>'+
-    (ev?'<div class="f"><div class="lab">Approximate start time <small>(optional)</small></div>'+tsl(TIMES,S.time)+'</div>'+
+    (ev?
         '<div class="f"><div class="lab">Destination / city*</div><div class="chips">'+CITIES.map(function(x){return chip("dest",x,dest.indexOf(x)>-1)}).join("")+'</div></div>':'')+
     '<div class="f"><div class="lab">Number of guests*</div><div class="stepper"><button type="button" data-act="g" data-v="-1" aria-label="Fewer guests">−</button><span>'+S.guests+'</span><button type="button" data-act="g" data-v="1" aria-label="More guests">+</button></div></div>'+
-    '<div class="f"><div class="lab">Approximate budget <small>(USD, optional)</small></div><div class="chips">'+(ev?BUDGET_E:BUDGET_T).map(function(x){return chip("budget",x,S.budget===x)}).join("")+'</div></div>'+
+    (ev?'':'<div class="f"><div class="lab">Approximate budget <small>(USD, optional)</small></div><div class="chips">'+BUDGET_T.map(function(x){return chip("budget",x,S.budget===x)}).join("")+'</div></div>')+
     '<label class="chk" style="margin-bottom:14px"><input type="checkbox" data-k="consent"'+(S.consent?" checked":"")+'>I agree to be contacted by One In Experience about this request.</label>'+
     '<input class="hp" name="bot-field" tabindex="-1" autocomplete="off">'+
     '<button class="btn" type="submit">Submit</button><div id="err"></div></form>';
@@ -180,7 +161,6 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("input",function(e){
   var el=e.target;
-  if(el.getAttribute("data-act")==="time"){ S.time=TIMES[+el.value]; var box=el.parentNode.querySelector(".tsl-v"); box.textContent=S.time; box.classList.remove("empty"); el.style.setProperty("--pct",Math.round(el.value/(TIMES.length-1)*100)+"%"); return; }
   var k=el.getAttribute("data-k"); if(!k) return;
   S[k]=el.type==="checkbox"?el.checked:el.value;
 });
@@ -195,14 +175,14 @@ document.addEventListener("submit",function(e){
     "Name: "+S.name+" "+S.last, "Email: "+S.email, "WhatsApp: "+S.wa, "Country: "+S.country,
     ev?"Event type: "+S.one:"Interests: "+(S.multi.join(", ")||"—"),
     ev?"Date: "+nice(S.d1)+(S.flex?" (flexible)":""):"Travel dates: "+nice(S.d1)+(S.d2?" → "+nice(S.d2):"")+(S.flex?" (flexible)":"")];
-  if(ev){ lines.push("Start time: "+(S.time||"—")); lines.push("Destination: "+dest.join(", ")); }
-  lines.push("Guests: "+S.guests, "Budget (USD): "+(S.budget||"—"), "", "Message:", S.msg);
+  if(ev){ lines.push("Destination: "+dest.join(", ")); }
+  lines.push("Guests: "+S.guests); if(!ev) lines.push("Budget (USD): "+(S.budget||"—")); lines.push("", "Message:", S.msg);
   var fd=new URLSearchParams();
   fd.append("form-name",ev?"oie-events":"oie-tailor-made"); fd.append("bot-field","");
   fd.append("name",S.name); fd.append("last_name",S.last); fd.append("email",S.email); fd.append("message",S.msg);
   fd.append("whatsapp",S.wa); fd.append("country",S.country); fd.append("flexible",S.flex?"yes":"no");
-  fd.append("guests",String(S.guests)); fd.append("budget",S.budget);
-  if(ev){ fd.append("event_type",S.one); fd.append("event_date",S.d1); fd.append("start_time",S.time||""); fd.append("destination",dest.join(", ")); }
+  fd.append("guests",String(S.guests)); if(!ev) fd.append("budget",S.budget);
+  if(ev){ fd.append("event_type",S.one); fd.append("event_date",S.d1); fd.append("destination",dest.join(", ")); }
   else { fd.append("interests",S.multi.join(", ")); fd.append("arrival",S.d1); fd.append("departure",S.d2||""); }
   fd.append("summary",lines.join("\n")); fd.append("lang",LANG); fd.append("page",document.referrer||location.href);
   var btn=document.querySelector(".btn"); btn.disabled=true; btn.textContent="Sending…";
