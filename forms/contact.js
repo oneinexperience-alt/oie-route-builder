@@ -41,7 +41,7 @@
   if(ES){
     var TR={"This field is required":"Este campo es obligatorio","Please enter a valid email address":"Introduce un email válido"};
     var fix=function(){ document.querySelectorAll("form.form__control *").forEach(function(n){ if(!n.children.length){ var x=TR[n.textContent.trim()]; if(x) n.textContent=x; } }); };
-    document.querySelectorAll("form.form__control").forEach(function(f){ new MutationObserver(fix).observe(f,{childList:true,subtree:true,characterData:true}); });
+    new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,characterData:true}); fix();
   }
 
   var busy=false;
