@@ -37,6 +37,13 @@
   }
   document.addEventListener("focusin",function(e){ if(e.target.closest&&e.target.closest("form.form__control")) relay().catch(function(){}); });
 
+  /* Hostinger only has its validation messages in English */
+  if(ES){
+    var TR={"This field is required":"Este campo es obligatorio","Please enter a valid email address":"Introduce un email válido"};
+    var fix=function(){ document.querySelectorAll("form.form__control *").forEach(function(n){ if(!n.children.length){ var x=TR[n.textContent.trim()]; if(x) n.textContent=x; } }); };
+    document.querySelectorAll("form.form__control").forEach(function(f){ new MutationObserver(fix).observe(f,{childList:true,subtree:true,characterData:true}); });
+  }
+
   var busy=false;
   window.addEventListener("submit",function(e){
     var f=e.target; if(!f||!f.matches||!f.matches("form.form__control")) return;
