@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Form relay</title></head><body><script>
+/* Hidden page used by the contact form of oneinexperience.com: posts the message to Netlify Forms and reports if it really arrived. */
+(function(){
+  var OK=["https://oneinexperience.com","https://www.oneinexperience.com"], F=["name","last_name","email","whatsapp","interests","lang","page"];
+  addEventListener("message",function(e){
+    if(OK.indexOf(e.origin)<0||!e.data||e.data.type!=="oie-contact") return;
+    var d=e.data.fields||{}, b=new URLSearchParams({"form-name":"oie-contact","bot-field":""});
+    F.forEach(function(k){ b.append(k,String(d[k]||"").slice(0,2000)); });
+    function reply(ok){ e.source.postMessage({type:"oie-contact-result",id:e.data.id,ok:ok},e.origin); }
+    fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b.toString()}).then(function(r){ reply(r.ok); },function(){ reply(false); });
+  });
+  if(parent!==window) OK.forEach(function(o){ try{ parent.postMessage({type:"oie-relay-ready"},o); }catch(x){} });
+})();
+</script></body></html>
