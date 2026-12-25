@@ -842,6 +842,7 @@ var EMBED=false; try{EMBED=window.self!==window.top}catch(e){EMBED=true}
 if(EMBED) ROOT.classList.add("oie-embed");
 /* Summer clubs, marketing consent, SEO and site header/footer per language */
 var OIE_I18N_ADD2={"en": {"summer_h": "Summer Clubs", "summer_sub": "South of Lima: Punta Hermosa, Punta Negra and Asia", "cat_n_summer": "summer clubs", "ask_price": "Rates: contact the concierge", "summer_req": "Contact the concierge to book.", "f_mkt": "I would like to receive news and offers from One In Experience by email (optional).", "seo_title": "Book restaurants, bars and clubs in Lima | One In Experience", "seo_desc": "Plan your day or night in Lima with a private concierge: partner restaurants, bars, rooftops and clubs. Send your request and we confirm on WhatsApp.", "nav": ["Book", "Events", "Memberships", "About us", "Contact us", "Shopping bag", "Concierge available 24/7"]}, "es": {"summer_h": "Clubs de verano", "summer_sub": "Al sur de Lima: Punta Hermosa, Punta Negra y Asia", "cat_n_summer": "clubs de verano", "ask_price": "Precio: contacta con el concierge", "summer_req": "Contacta con el concierge para reservar.", "f_mkt": "Quiero recibir novedades y ofertas de One In Experience por email (opcional).", "seo_title": "Reserva restaurantes, bares y discotecas en Lima | One In Experience", "seo_desc": "Planifica tu día o tu noche en Lima con un concierge privado: restaurantes asociados, bares, rooftops y clubs. Envía tu solicitud y la confirmamos por WhatsApp.", "nav": ["Reservar", "Eventos", "Membresías", "Sobre nosotros", "Contacto", "Cesta", "Concierge disponible 24/7"]}, "fr": {"summer_h": "Clubs d'été", "summer_sub": "Au sud de Lima : Punta Hermosa, Punta Negra et Asia", "cat_n_summer": "clubs d'été", "ask_price": "Tarifs : contactez le concierge", "summer_req": "Contactez le concierge pour réserver.", "f_mkt": "Je souhaite recevoir les actualités et offres de One In Experience par e-mail (facultatif).", "seo_title": "Réservez restaurants, bars et clubs à Lima | One In Experience", "seo_desc": "Planifiez votre journée ou votre soirée à Lima avec un concierge privé : restaurants partenaires, bars, rooftops et clubs. Confirmation par WhatsApp.", "nav": ["Réserver", "Événements", "Adhésions", "À propos", "Contact", "Panier", "Concierge disponible 24h/24, 7j/7"]}, "de": {"summer_h": "Sommerclubs", "summer_sub": "Südlich von Lima: Punta Hermosa, Punta Negra und Asia", "cat_n_summer": "Sommerclubs", "ask_price": "Preise: Concierge kontaktieren", "summer_req": "Zur Reservierung den Concierge kontaktieren.", "f_mkt": "Ich möchte Neuigkeiten und Angebote von One In Experience per E-Mail erhalten (optional).", "seo_title": "Restaurants, Bars und Clubs in Lima reservieren | One In Experience", "seo_desc": "Planen Sie Ihren Tag oder Abend in Lima mit privatem Concierge: Partnerrestaurants, Bars, Rooftops und Clubs. Bestätigung per WhatsApp.", "nav": ["Buchen", "Events", "Mitgliedschaften", "Über uns", "Kontakt", "Warenkorb", "Concierge rund um die Uhr"]}, "ru": {"summer_h": "Летние клубы", "summer_sub": "К югу от Лимы: Punta Hermosa, Punta Negra и Asia", "cat_n_summer": "летних клубов", "ask_price": "Цены: уточняйте у консьержа", "summer_req": "Для бронирования свяжитесь с консьержем.", "f_mkt": "Хочу получать новости и предложения One In Experience по e-mail (необязательно).", "seo_title": "Бронирование ресторанов, баров и клубов в Лиме | One In Experience", "seo_desc": "Спланируйте день или вечер в Лиме с личным консьержем: рестораны-партнёры, бары, руфтопы и клубы. Подтверждение в WhatsApp.", "nav": ["Бронирование", "События", "Членство", "О нас", "Контакты", "Корзина", "Консьерж 24/7"]}, "zh": {"summer_h": "夏季夜店", "summer_sub": "利马以南：Punta Hermosa、Punta Negra 与 Asia", "cat_n_summer": "家夏季夜店", "ask_price": "价格：请联系礼宾", "summer_req": "预订请联系礼宾。", "f_mkt": "我愿意通过邮件接收 One In Experience 的资讯与优惠（选填）。", "seo_title": "预订利马餐厅、酒吧与夜店 | One In Experience", "seo_desc": "由私人礼宾规划您在利马的一天或一晚：合作餐厅、酒吧、露台与夜店。提交需求后通过 WhatsApp 确认。", "nav": ["预订", "活动", "会员", "关于我们", "联系我们", "购物袋", "礼宾 24/7 在线"]}};
+var OIE_CLOSED={"en": "Closed on the selected day. Next available dates:", "es": "Cierra el día elegido. Próximas fechas disponibles:", "fr": "Fermé le jour choisi. Prochaines dates disponibles :", "de": "Am gewählten Tag geschlossen. Nächste verfügbare Termine:", "ru": "В выбранный день закрыто. Ближайшие доступные даты:", "zh": "所选日期不营业。最近可预订日期："}; for(var _c in OIE_CLOSED) OIE_I18N_ADD2[_c].closed_next=OIE_CLOSED[_c];
 for(var _l in OIE_I18N_ADD2) for(var _k in OIE_I18N_ADD2[_l]) OIE_I18N[_l][_k]=OIE_I18N_ADD2[_l][_k];
 var V=OIE_VENUES.filter(function(v){return v.on!==false});
 var X=OIE_SIGNATURE;
@@ -881,9 +882,11 @@ var S=Object.assign({},D,sget(KEY)||{});
 S.cust=Object.assign({},D.cust,S.cust||{});
 if(!Array.isArray(S.music)) S.music=[];
 S.surprise=false;
-if(S.date && S.date<todayISO()){ S.date=null; S.stops=[]; }
+/* A saved plan is only kept for a day, and never after it was sent, so nobody finds an old date already chosen */
+function clearPlan(){ S.date=null; S.start=null; S.stops=[]; S.calM=null; S.sent=false; }
+if(S.sent || !S.ts || Date.now()-S.ts>864e5 || (S.date && S.date<todayISO())) clearPlan();
 S.stops=S.stops.filter(function(s){ return !!find(s.id); }); // drop venues removed from the catalogue
-function save(){ sset(KEY,S); }
+function save(){ S.ts=Date.now(); sset(KEY,S); }
 if(P.line==="dining"||P.line==="nightlife"){ S.line=P.line; S.types=[P.line==="dining"?"dinner":"party"]; S.surprise=false; }
 
 /* ---------- language ---------- */
@@ -905,7 +908,7 @@ function fmt(m){ m=((m%1440)+1440)%1440; return p2(Math.floor(m/60))+":"+p2(m%60
 function startMin(){ if(!S.start) return null; var m=toMin(S.start); return m<12*60?m+1440:m; } // 00:00 = midnight of the chosen night
 function dateObj(){ if(!S.date) return null; var a=S.date.split("-"); return new Date(+a[0],a[1]-1,+a[2]); }
 function dow(){ var d=dateObj(); return d?d.getDay():null; }
-function fmtDate(short){ var d=dateObj(); if(!d) return ""; try{ return new Intl.DateTimeFormat(L,{weekday:"short",day:"numeric",month:"short"}).format(d) }catch(e){ return S.date } }
+function fmtDate(short,iso){ var d=iso?new Date(iso+"T12:00:00"):dateObj(); if(!d) return ""; try{ return new Intl.DateTimeFormat(L,{weekday:"short",day:"numeric",month:"short"}).format(d) }catch(e){ return S.date } }
 function businessDaysUntil(){ var d=dateObj(); if(!d) return null; var c=new Date(); c.setHours(0,0,0,0); var n=0; while(c<d){ c.setDate(c.getDate()+1); var w=c.getDay(); if(w!==0&&w!==6&&c<=d) n++; } return n; }
 function days(spec){ var out=[]; spec.split(",").forEach(function(p){ var a=p.split("-"); if(a.length==2){ for(var i=+a[0];i<=+a[1];i++) out.push(i) } else out.push(+a[0]); }); return out; }
 function ranges(item,d){ return (item.h||[]).filter(function(r){ return days(r[0]).indexOf(d)>-1 }).map(function(r){ return [toMin(r[1]),toMin(r[2])]; }); }
@@ -916,6 +919,13 @@ function dur(k){ return {rest:120,bar:90,club:180,exp:120}[k]; }
 function slots(item,d,from){
   var out=[], k=kindOf(item), tail=(k==="club")?60:(k==="exp"?(item.dur||90):60);
   ranges(item,d).forEach(function(r){ for(var m=Math.ceil(r[0]/30)*30;m<=r[1]-tail;m+=30){ if(from==null||m>=from) out.push(m); } });
+  return out;
+}
+
+/* next n dates on which the venue takes bookings, from the chosen date (or today) */
+function nextDates(item,n){
+  var out=[], c=(vDate(S.date)&&dateObj())||new Date(); c=new Date(c.getFullYear(),c.getMonth(),c.getDate(),12);
+  for(var i=0;i<60&&out.length<n;i++){ if(slots(item,c.getDay()).length) out.push(c.getFullYear()+"-"+p2(c.getMonth()+1)+"-"+p2(c.getDate())); c.setDate(c.getDate()+1); }
   return out;
 }
 
@@ -1177,7 +1187,7 @@ function vVenue(id){
   var it=find(id); if(!it) return vPlaces();
   var k=kindOf(it), d=dow(), st=startMin(), ex=S.stops.filter(function(s){return s.id===id})[0];
   if(pend.id!==id) pend={id:id,time:ex?ex.time:null,occ:ex?ex.occ:"",o:ex?sopt(ex):"res"};
-  var sl=d==null?[]:slots(it,d,(k==="rest"||st==null)?null:Math.max(st-60,0)); // restaurants: every service of the day (lunch + dinner)
+  var sl=d==null?[]:slots(it,d); // every bookable time of the chosen day
   if(!pend.time && sl.length) pend.time=nextSlot(it);
   if(pend.time && sl.length && sl.map(fmt).indexOf(pend.time)<0){ var pm=tm(pend.time), best=sl[0]; sl.forEach(function(x){ if(Math.abs(x-pm)<Math.abs(best-pm)) best=x; }); pend.time=fmt(best); }
   var perks=(it.p&&it.p.length)?'<div class="box2">'+it.p.map(function(p){return '<div class="mini"><h3 style="font-size:15px;margin-bottom:6px">'+esc(p[0])+'</h3><span class="small">'+esc(p[1]||"")+'</span></div>'}).join("")+'</div>':'<div class="mini" style="margin-top:10px">'+esc(t("benefits_fallback"))+'</div>';
@@ -1190,7 +1200,7 @@ function vVenue(id){
     (k==="club"?'<div class="vsec"><h2>'+esc(t("box_title"))+'</h2><p>'+esc(it.req?reqText(it):t("box_text"))+'</p><p class="vip" style="font-size:15px">'+esc(vipText(it))+'</p>'+(S.pax>10&&!it.req&&pend.o==="vip"?'<p class="hint">'+esc(t("warn_box"))+'</p>':'')+'</div>':'')+
     '<div class="vsec"><h2>'+esc(t("address_hours"))+'</h2><div class="box2"><div class="mini"><b>'+esc(t("addr"))+'</b>'+esc(it.a||"—")+'<br><br><b>'+esc(t("hrs"))+'</b>'+esc(it.ht)+'</div>'+map+'</div></div>'+
     (k==="exp"?'':'<div class="vsec"><h2>'+esc(t("benefits"))+'</h2>'+perks+'</div>')+'</div>';
-  var chips=sl.length?tsl("tsl-vtime",id,sl.map(fmt),pend.time):'<div class="small">'+esc(d==null?t("need_dt"):t("no_slots"))+'</div>';
+  var chips=sl.length?tsl("tsl-vtime",id,sl.map(fmt),pend.time):'<div class="small">'+esc(d==null?t("need_dt"):t("closed_next"))+'</div>'+(d==null?'':'<div class="chips" style="margin-top:10px">'+nextDates(it,4).map(function(x){return chip("date",x,false,fmtDate(0,x))}).join("")+'</div>');
   function opt(v,title,desc,extra){ return '<button class="opt'+(pend.o===v?" on":"")+'" data-act="opt" data-v="'+v+'"><i></i><span><b>'+esc(title)+(extra||"")+'</b><small>'+desc+'</small></span></button>'; }
   var opts=(k==="club"&&!it.req)?'<div class="label" style="margin-top:16px">'+esc(t("opt_title"))+'</div><div class="opts">'+
     opt("res",t("opt_res"),esc(t("opt_res_d")))+
@@ -1198,8 +1208,8 @@ function vVenue(id){
     opt("gl",t("opt_gl"),esc(t("opt_gl_d")),'<span class="tagf">'+esc(t("opt_gl_tag"))+'</span>')+'</div>':'';
   var mainLbl=ex?t("update_stop"):(k==="club"?(pend.o==="gl"?t("apply_gl"):(pend.o==="vip"?t("book_box"):t("add"))):t("add"));
   var main=it.req?'':'<button class="btn btn-p" data-act="vadd" data-v="'+id+'"'+(sl.length||!S.date?'':' disabled style="opacity:.5"')+'>'+esc(mainLbl)+'</button>';
-  /* date + guests are asked here when the guest arrives straight to a venue (e.g. from the catalogue) */
-  var dt=vDate(S.date)?'':'<div class="dtrow"><div><div class="label" style="margin-top:12px">'+esc(t("f_date"))+' <span class="req">*</span></div><input type="date" id="oie-vdate" data-act="vdate" min="'+todayISO()+'" value=""></div>'+
+  /* date + guests can always be chosen or changed here */
+  var dt='<div class="dtrow"><div><div class="label" style="margin-top:12px">'+esc(t("f_date"))+' <span class="req">*</span></div><input type="date" id="oie-vdate" data-act="vdate" min="'+todayISO()+'" value="'+(vDate(S.date)?S.date:"")+'"></div>'+
     '<div><div class="label" style="margin-top:12px">'+esc(t("f_pax"))+' <span class="req">*</span></div><div class="stepper"><button data-act="pax" data-v="-1" aria-label="-">−</button><span>'+S.pax+'</span><button data-act="pax" data-v="1" aria-label="+">+</button></div></div></div>';
   var right='<aside class="panel dock" id="oie-dock"><h3 data-act="dock">'+esc(t("your_plan"))+'<span class="sheet-only">▴</span></h3>'+
     '<div class="dock-body">'+summary().map(function(x){return '<div class="line">'+esc(x)+'</div>'}).join("")+'</div>'+(it.req?'':dt)+opts+
@@ -1379,7 +1389,7 @@ function submit(){
   if(!showErrs(e)) return;
   var pl=priceLines(), ref=(c.ref||refCode()||"").trim();
   var lines=[t("wa_intro"),"",
-    t("lbl_date")+": "+fmtDate()+" · "+t("lbl_start")+": "+S.start,
+    t("lbl_date")+": "+fmtDate()+" · "+t("lbl_start")+": "+(S.start||S.stops[0].time),
     t("lbl_types")+": "+(S.types.map(function(x){return t("t_"+x)}).join(", ")||"—"),
     t("lbl_mood")+": "+(S.mood?t("m_"+S.mood):"—")+" · "+t("lbl_guests")+": "+S.pax,"",t("lbl_stops")+":"];
   pl.rows.forEach(function(r){ lines.push((r.label?"• "+r.label+" — ":"   ↳ ")+r.item+": "+(r.price==null?t("tbc"):money(r.price))); });
@@ -1393,7 +1403,7 @@ function submit(){
   var text=lines.join("\n"), wa=waLink(text);
   var payload={source:"oie-route-builder",submitted_at:new Date().toISOString(),lang:L,ref:ref,
     customer:{name:c.name,email:c.email,whatsapp:c.wa,country:c.country,hotel:c.hotel||"",instagram:ig,notes:c.notes,consent:true,marketing:!!c.marketing},
-    plan:{date:S.date,start:S.start,types:S.types,mood:S.mood,music:S.music,guests:S.pax,business_days_ahead:businessDaysUntil()},
+    plan:{date:S.date,start:S.start||S.stops[0].time,types:S.types,mood:S.mood,music:S.music,guests:S.pax,business_days_ahead:businessDaysUntil()},
     stops:S.stops.map(function(s){var it=find(s.id); return {time:s.time,line:it?lineName(it):"",venue:it?it.n:s.id,venue_id:s.id,kind:s.k,option:sopt(s),occasion:s.occ||"",price:s.k==="club"?(sopt(s)==="vip"?(it?vipPrice(it):CFG.boxVipPrice):0):(s.k==="exp"?(it.price==null?null:it.price):(s.occ?CFG.specialFee:0))}}),
     total:pl.total,currency:CFG.currency,has_quote_items:pl.tbc,whatsapp_text:text,page:location.href};
   postNetlifyForm(payload,text);
@@ -1402,7 +1412,7 @@ function submit(){
   S.lastSent={total:pl.total,wa:wa,text:text,pay:pl.rows.filter(function(r){return r.pay&&r.price>0}).map(function(r){return {pay:r.pay,item:r.item,price:r.price}})};
   save();
   var w=null; try{ w=window.open(wa,"_blank") }catch(e){}
-  S.lastSent.blocked=!w; save();
+  S.lastSent.blocked=!w; S.sent=true; save();
   go("#/done");
 }
 
@@ -1412,7 +1422,7 @@ function route(){
   var line=qs.get("line")||P.line;
   if(line==="dining"||line==="nightlife"){ if(S.line!==line){ S.line=line; var pre=line==="dining"?"dinner":"party"; if(S.types.indexOf(pre)<0) S.types.push(pre); save(); } }
   if(qs.get("tab")){ S.tab=qs.get("tab"); }
-  var v=parts[0]||(P.view==="catalog"?"catalog":(P.line?"plan":"book")), html; CURV=v;
+  var v=parts[0]||(P.view==="catalog"?"catalog":(P.line?"plan":"book")), html; CURV=v; if(S.sent&&v!=="done"){ clearPlan(); pend={time:null,occ:""}; save(); }
   if(v==="catalog") html=vCatalog(line||"dining"); else if(v==="plan") html=vPlan(); else if(v==="places") html=vPlaces(); else if(v==="venue") html=vVenue(parts[1]); else if(v==="route") html=vRoute(); else if(v==="send") html=vSend(); else if(v==="gl") html=vGL(parts[1]); else if(v==="done") html=vDone(); else html=vBook();
   ROOT.innerHTML='<div class="wrap">'+html+'</div>';
   ROOT.setAttribute("lang",L); siteLang();
@@ -1445,7 +1455,7 @@ ROOT.addEventListener("click",function(e){
   var a=el.getAttribute("data-act"), v=el.getAttribute("data-v");
   switch(a){
     case "type": var i=S.types.indexOf(v); if(i>-1) S.types.splice(i,1); else S.types.push(v); break;
-    case "date": S.date=v; break;
+    case "date": S.date=v; if(CURV==="venue") S.calM=null; break;
     case "cal": var b=S.calM?new Date(S.calM+"-01T12:00:00"):(dateObj()||new Date()); b=new Date(b.getFullYear(),b.getMonth()+(+v),1); S.calM=b.getFullYear()+"-"+p2(b.getMonth()+1); break;
     case "start": S.start=v; break;
     case "mood": S.mood=S.mood===v?null:v; break;
@@ -1482,7 +1492,7 @@ ROOT.addEventListener("click",function(e){
 ROOT.addEventListener("change",function(e){
   var el=e.target, a=el.getAttribute("data-act"), v=el.getAttribute("data-v");
   if(a==="lang"){ L=el.value; S.lang=L; S.langAsked=true; save(); rerender(true); return; }
-  if(a==="vdate"||a==="sdate"){ if(el.value&&el.value>=todayISO()){ S.date=el.value; S.calM=null; } else if(!el.value){ S.date=null; } save(); if(a==="vdate"){ pend.time=null; rerender(true); } else clearErr(el); return; }
+  if(a==="vdate"||a==="sdate"){ if(el.value&&el.value>=todayISO()){ S.date=el.value; S.calM=null; } else if(!el.value){ S.date=null; } else return; save(); if(a==="vdate"){ pend.time=null; rerender(true); } else clearErr(el); return; }
   if(a==="vocc"){ pend.occ=el.value; rerender(true); return; }
   if(a==="socc"){ S.stops.forEach(function(s){ if(s.id===v) s.occ=el.value; }); save(); rerender(true); return; }
   if(a==="sopt"){ S.stops.forEach(function(s){ if(s.id===v) s.o=el.value; }); save(); rerender(true); return; }
