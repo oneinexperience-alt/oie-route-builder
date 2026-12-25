@@ -929,6 +929,13 @@ function nextDates(item,n){
   return out;
 }
 
+/* every time the venue takes bookings during the week: shown while there is no date yet, or when it closes that day */
+function weekSlots(item){
+  var o={}, i; if(item.req){ for(i=item.summer?18*60:15*60;i<=26*60;i+=30) o[i]=1; }
+  else for(i=0;i<7;i++) slots(item,i).forEach(function(m){ o[m]=1; });
+  return Object.keys(o).map(Number).sort(function(a,b){ return a-b; });
+}
+
 /* ---------- labels ---------- */
 var TYPES=["lunch","dinner","drinks","party","workshop","crawl","private","celebration"];
 var MOODS=["quiet","lively","romantic","friends","corporate"];
@@ -1188,7 +1195,9 @@ function vVenue(id){
   var k=kindOf(it), d=dow(), st=startMin(), ex=S.stops.filter(function(s){return s.id===id})[0];
   if(pend.id!==id) pend={id:id,time:ex?ex.time:null,occ:ex?ex.occ:"",o:ex?sopt(ex):"res"};
   var sl=d==null?[]:slots(it,d); // every bookable time of the chosen day
-  if(!pend.time && sl.length) pend.time=nextSlot(it);
+  if(it.req) sl=weekSlots(it);
+  if(!pend.time && sl.length && S.start && S.date && !it.req) pend.time=nextSlot(it); // plan already made: closest time; otherwise the guest chooses
+  if(pend.time && pend.user && sl.length && sl.map(fmt).indexOf(pend.time)<0) pend.time=null;
   if(pend.time && sl.length && sl.map(fmt).indexOf(pend.time)<0){ var pm=tm(pend.time), best=sl[0]; sl.forEach(function(x){ if(Math.abs(x-pm)<Math.abs(best-pm)) best=x; }); pend.time=fmt(best); }
   var perks=(it.p&&it.p.length)?'<div class="box2">'+it.p.map(function(p){return '<div class="mini"><h3 style="font-size:15px;margin-bottom:6px">'+esc(p[0])+'</h3><span class="small">'+esc(p[1]||"")+'</span></div>'}).join("")+'</div>':'<div class="mini" style="margin-top:10px">'+esc(t("benefits_fallback"))+'</div>';
   var mq=encodeURIComponent(it.mapq?it.mapq+", Perú":it.n+", "+String(it.a||"").replace(/\s*\(.*\)\s*/g," ")+", Lima, Perú");
@@ -1200,7 +1209,9 @@ function vVenue(id){
     (k==="club"?'<div class="vsec"><h2>'+esc(t("box_title"))+'</h2><p>'+esc(it.req?reqText(it):t("box_text"))+'</p><p class="vip" style="font-size:15px">'+esc(vipText(it))+'</p>'+(S.pax>10&&!it.req&&pend.o==="vip"?'<p class="hint">'+esc(t("warn_box"))+'</p>':'')+'</div>':'')+
     '<div class="vsec"><h2>'+esc(t("address_hours"))+'</h2><div class="box2"><div class="mini"><b>'+esc(t("addr"))+'</b>'+esc(it.a||"—")+'<br><br><b>'+esc(t("hrs"))+'</b>'+esc(it.ht)+'</div>'+map+'</div></div>'+
     (k==="exp"?'':'<div class="vsec"><h2>'+esc(t("benefits"))+'</h2>'+perks+'</div>')+'</div>';
-  var chips=sl.length?tsl("tsl-vtime",id,sl.map(fmt),pend.time):'<div class="small">'+esc(d==null?t("need_dt"):t("closed_next"))+'</div>'+(d==null?'':'<div class="chips" style="margin-top:10px">'+nextDates(it,4).map(function(x){return chip("date",x,false,fmtDate(0,x))}).join("")+'</div>');
+  var closed=d!=null&&!sl.length;
+  var chips=(closed?'<div class="small">'+esc(t("closed_next"))+'</div><div class="chips" style="margin:10px 0 12px">'+nextDates(it,4).map(function(x){return chip("date",x,false,fmtDate(0,x))}).join("")+'</div>':'')+
+    tsl("tsl-vtime",id,(sl.length?sl:weekSlots(it)).map(fmt),pend.time);
   function opt(v,title,desc,extra){ return '<button class="opt'+(pend.o===v?" on":"")+'" data-act="opt" data-v="'+v+'"><i></i><span><b>'+esc(title)+(extra||"")+'</b><small>'+desc+'</small></span></button>'; }
   var opts=(k==="club"&&!it.req)?'<div class="label" style="margin-top:16px">'+esc(t("opt_title"))+'</div><div class="opts">'+
     opt("res",t("opt_res"),esc(t("opt_res_d")))+
@@ -1212,8 +1223,8 @@ function vVenue(id){
   var dt='<div class="dtrow"><div><div class="label" style="margin-top:12px">'+esc(t("f_date"))+' <span class="req">*</span></div><input type="date" id="oie-vdate" data-act="vdate" min="'+todayISO()+'" value="'+(vDate(S.date)?S.date:"")+'"></div>'+
     '<div><div class="label" style="margin-top:12px">'+esc(t("f_pax"))+' <span class="req">*</span></div><div class="stepper"><button data-act="pax" data-v="-1" aria-label="-">−</button><span>'+S.pax+'</span><button data-act="pax" data-v="1" aria-label="+">+</button></div></div></div>';
   var right='<aside class="panel dock" id="oie-dock"><h3 data-act="dock">'+esc(t("your_plan"))+'<span class="sheet-only">▴</span></h3>'+
-    '<div class="dock-body">'+summary().map(function(x){return '<div class="line">'+esc(x)+'</div>'}).join("")+'</div>'+(it.req?'':dt)+opts+
-    (it.req?'':'<div class="label" style="margin-top:16px">'+esc(t("res_time"))+'</div><div class="small" style="margin:-6px 0 10px">'+esc(t("res_note"))+'</div>'+chips)+
+    '<div class="dock-body">'+summary().map(function(x){return '<div class="line">'+esc(x)+'</div>'}).join("")+'</div>'+dt+opts+
+    ('<div class="label" style="margin-top:16px">'+esc(t("res_time"))+' <span class="req">*</span></div><div class="small" style="margin:-6px 0 10px">'+esc(t("res_note"))+'</div>'+chips)+
     (k==="rest"?'<div class="label">'+esc(t("special"))+'</div>'+occSelect(pend.occ,"vocc")+(pend.occ?'<div class="small" style="margin-top:6px">'+esc(t("fee_note"))+'</div>':''):'')+
     '<div style="margin-top:18px">'+main+'<div id="oie-vhint"></div><a class="btn btn-o" href="#/route">'+esc(t("view_route"))+'</a><button class="btn btn-o" data-act="ask" data-v="'+id+'">'+esc(t("ask_concierge"))+'</button></div>'+
     '<div class="dock-body"><div class="label">'+esc(t("how"))+'</div><ol class="how"><li><i>1</i>'+esc(t("how1"))+'</li><li><i>2</i>'+esc(t("how2"))+'</li><li><i>3</i>'+esc(t("how3"))+'</li></ol></div></aside>';
@@ -1471,7 +1482,7 @@ ROOT.addEventListener("click",function(e){
     case "vadd":
       var vit=find(v), vh=document.getElementById("oie-vhint");
       if(vit&&kindOf(vit)==="club"&&pend.o==="gl"){ go("#/gl/"+v); return; }
-      if(!vDate(S.date)||!pend.time){ if(vh) vh.innerHTML='<p class="hint">'+esc(t("need_dt"))+'</p>'; var vd=document.getElementById("oie-vdate"); if(vd&&!vDate(S.date)){ vd.classList.add("bad"); try{vd.scrollIntoView({block:"center"})}catch(x){} } return; }
+      if(!vDate(S.date)||!pend.time){ if(vh) vh.innerHTML='<p class="hint">'+esc(t("need_dt"))+'</p>'; var vd=document.getElementById("oie-vdate"); if(vd&&!vDate(S.date)){ vd.classList.add("bad"); try{vd.scrollIntoView({block:"center"})}catch(x){} } var vt=ROOT.querySelector('[data-act="tsl-vtime"]'); if(vt&&!pend.time) vt.classList.add("bad"); return; }
       addStop(v,pend.time,pend.occ,pend.o); go("#/route"); return;
     case "surprise": var sp=surprisePick(); if(sp){ S.surpriseId=sp.id; pend={time:null,occ:""}; save(); go("#/venue/"+sp.id); } return;
     case "gl-submit": submitGL(v); return;
@@ -1479,7 +1490,7 @@ ROOT.addEventListener("click",function(e){
     case "back": e.preventDefault(); if(!EMBED&&NAV>0){ history.back(); } else go(BACK[CURV]||"#/book"); return;
     case "rm": removeStop(v); break;
     case "dock": var dk=document.getElementById("oie-dock"); if(dk) dk.classList.toggle("open"); return;
-    case "ask": var it=find(v); window.open(waLink(t("wa_intro").replace(/:$/,"")+" — "+(it?it.n+(it.summer?" ("+it.di+")":""):"")+(S.date?" · "+fmtDate()+" "+(S.start||""):"")+" · "+paxTxt()+(refCode()?" · "+t("lbl_ref")+": "+refCode():"")),"_blank","noopener"); return;
+    case "ask": var it=find(v); window.open(waLink(t("wa_intro").replace(/:$/,"")+" — "+(it?it.n+(it.summer?" ("+it.di+")":""):"")+(S.date?" · "+fmtDate():"")+((pend.id===v&&pend.time)||S.start?" · "+((pend.id===v&&pend.time)||S.start):"")+" · "+paxTxt()+(refCode()?" · "+t("lbl_ref")+": "+refCode():"")),"_blank","noopener"); return;
     case "to-send": if(S.stops.length) go("#/send"); return;
     case "submit": submit(); return;
     case "setlang": L=v; S.lang=v; S.langAsked=true; break;
@@ -1492,13 +1503,13 @@ ROOT.addEventListener("click",function(e){
 ROOT.addEventListener("change",function(e){
   var el=e.target, a=el.getAttribute("data-act"), v=el.getAttribute("data-v");
   if(a==="lang"){ L=el.value; S.lang=L; S.langAsked=true; save(); rerender(true); return; }
-  if(a==="vdate"||a==="sdate"){ if(el.value&&el.value>=todayISO()){ S.date=el.value; S.calM=null; } else if(!el.value){ S.date=null; } else return; save(); if(a==="vdate"){ pend.time=null; rerender(true); } else clearErr(el); return; }
+  if(a==="vdate"||a==="sdate"){ if(el.value&&el.value>=todayISO()){ S.date=el.value; S.calM=null; } else if(!el.value){ S.date=null; } else return; save(); if(a==="vdate"){ if(!pend.user) pend.time=null; rerender(true); } else clearErr(el); return; }
   if(a==="vocc"){ pend.occ=el.value; rerender(true); return; }
   if(a==="socc"){ S.stops.forEach(function(s){ if(s.id===v) s.occ=el.value; }); save(); rerender(true); return; }
   if(a==="sopt"){ S.stops.forEach(function(s){ if(s.id===v) s.o=el.value; }); save(); rerender(true); return; }
   if(a&&a.indexOf("tsl-")===0){ if(el.value==="") return; setTimeout(function(){ var f=ROOT.querySelector('[data-act="'+a+'"][data-v="'+(v||"")+'"]'); if(f) try{ f.focus({preventScroll:true}) }catch(x){} },0); var tv=el.getAttribute("data-vals").split(",")[+el.value];
     if(a==="tsl-start") S.start=tv;
-    else if(a==="tsl-vtime"){ pend.time=tv; rerender(true); return; }
+    else if(a==="tsl-vtime"){ pend.time=tv; pend.user=true; rerender(true); return; }
     else if(a==="tsl-stime"){ S.stops.forEach(function(s){ if(s.id===v) s.time=tv; }); sortStops(); }
     save(); rerender(true); return; }
   if(a==="stime"){ S.stops.forEach(function(s){ if(s.id===v) s.time=el.value; }); sortStops(); save(); rerender(true); return; }
